@@ -19,7 +19,7 @@ namespace Board {
         int bking_pos;
 
         Bitboard();
-        Bitboard(int wp, int bp, int wk, int bk, int wb, int bb, int wr, int br, int wq, int bq, int kingw, int kingb);
+        Bitboard(unsigned long long wp, unsigned long long bp, unsigned long long wk, unsigned long long bk, unsigned long long wb, unsigned long long bb, unsigned long long wr, unsigned long long br, unsigned long long wq, unsigned long long bq, int kingw, int kingb);
     };
 } // namespace Bitboard
 
