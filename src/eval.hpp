@@ -2,7 +2,7 @@
 #define EVAL_HPP_
 
 #include "helper.hpp"
-#include "bitboards.hpp"
+#include "board.hpp"
 #include <array>
 #include <cmath>
 

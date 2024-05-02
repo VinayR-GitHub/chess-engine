@@ -2,7 +2,7 @@
 #define FEN_HPP_
 
 #include "helper.hpp"
-#include "bitboards.hpp"
+#include "board.hpp"
 #include <string>
 #include <array>
 

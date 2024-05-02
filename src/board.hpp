@@ -1,6 +1,8 @@
 #ifndef BITBOARDS_HPP_
 #define BITBOARDS_HPP_
 
+#include "helper.hpp"
+
 namespace Board {
     class Bitboard {
     public:
@@ -19,6 +21,8 @@ namespace Board {
 
         Bitboard();
         Bitboard(unsigned long long wp, unsigned long long bp, unsigned long long wk, unsigned long long bk, unsigned long long wb, unsigned long long bb, unsigned long long wr, unsigned long long br, unsigned long long wq, unsigned long long bq, int kingw, int kingb);
+
+        void update_board(int orig, int dest, char prom);
     };
 
     class BoardState {
@@ -35,6 +39,7 @@ namespace Board {
 
         BoardState();
         BoardState(Bitboard ps, bool t, int et, bool cwk, bool cwq, bool cbk, bool cbq, int half, int full);
+        void update_state(int orig, int dest, char prom);
     };
 } // namespace Board
 

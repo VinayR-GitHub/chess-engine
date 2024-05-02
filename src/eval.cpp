@@ -138,27 +138,27 @@ namespace Eval {
         mp += std::lround((double) result_w / 30.0);
         mp -= std::lround((double) result_b / 30.0);
         for (int i = 0; i < 64; ++i) {
-            if (~rel_piece_locs & (0b1LL << i)) {
+            if (~rel_piece_locs & (1LL << i)) {
                 break;
-            } else if (bo.white_pawns & (0b1LL << i)) {
+            } else if (bo.white_pawns & (1LL << i)) {
                 mp += Wpawn_table [7 - Helper::rank(i)][Helper::file(i)];
-            } else if (bo.black_pawns & (0b1LL << i)) {
+            } else if (bo.black_pawns & (1LL << i)) {
                 mp -= Bpawn_table [7 - Helper::rank(i)][Helper::file(i)];
-            } else if (bo.white_knights & (0b1LL << i)) {
+            } else if (bo.white_knights & (1LL << i)) {
                 mp += Wknight_table [7 - Helper::rank(i)][Helper::file(i)];
-            } else if (bo.black_knights & (0b1LL << i)) {
+            } else if (bo.black_knights & (1LL << i)) {
                 mp -= Bknight_table [7 - Helper::rank(i)][Helper::file(i)];
-            } else if (bo.white_bishops & (0b1LL << i)) {
+            } else if (bo.white_bishops & (1LL << i)) {
                 mp += Wbishop_table [7 - Helper::rank(i)][Helper::file(i)];
-            } else if (bo.black_bishops & (0b1LL << i)) {
+            } else if (bo.black_bishops & (1LL << i)) {
                 mp -= Bbishop_table [7 - Helper::rank(i)][Helper::file(i)];
-            } else if (bo.white_rooks & (0b1LL << i)) {
+            } else if (bo.white_rooks & (1LL << i)) {
                 mp += Wrook_table [7 - Helper::rank(i)][Helper::file(i)];
-            } else if (bo.black_rooks & (0b1LL << i)) {
+            } else if (bo.black_rooks & (1LL << i)) {
                 mp -= Brook_table [7 - Helper::rank(i)][Helper::file(i)];
-            } else if (bo.white_queens & (0b1LL << i)) {
+            } else if (bo.white_queens & (1LL << i)) {
                 mp += Wqueen_table [7 - Helper::rank(i)][Helper::file(i)];
-            } else if (bo.black_queens & (0b1LL << i)) {
+            } else if (bo.black_queens & (1LL << i)) {
                 mp -= Bqueen_table [7 - Helper::rank(i)][Helper::file(i)];
             }
         }
