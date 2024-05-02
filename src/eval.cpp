@@ -138,7 +138,9 @@ namespace Eval {
         mp += std::lround((double) result_w / 30.0);
         mp -= std::lround((double) result_b / 30.0);
         for (int i = 0; i < 64; ++i) {
-            if (bo.white_pawns & (0b1LL << i)) {
+            if (~rel_piece_locs & (0b1LL << i)) {
+                break;
+            } else if (bo.white_pawns & (0b1LL << i)) {
                 mp += Wpawn_table [7 - Helper::rank(i)][Helper::file(i)];
             } else if (bo.black_pawns & (0b1LL << i)) {
                 mp -= Bpawn_table [7 - Helper::rank(i)][Helper::file(i)];

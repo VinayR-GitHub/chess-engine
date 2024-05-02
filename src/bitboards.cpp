@@ -10,6 +10,6 @@ namespace Board {
     BoardState::BoardState():
         pieces(Bitboard()), turn(true), ep_targ(64), caswk(true), caswq(true), casbk(true), casbq(true) {}
     
-    BoardState::BoardState(Bitboard ps, bool t, int et, bool cwk, bool cwq, bool cbk, bool cbq):
-        pieces(ps), turn(t), ep_targ(et), caswk(cwk), caswq(cwq), casbk(cbk), casbq(cbq) {}
+    BoardState::BoardState(Bitboard ps, bool t, int et, bool cwk, bool cwq, bool cbk, bool cbq, int half, int full):
+        pieces(ps), turn(t), ep_targ(et), caswk(cwk), caswq(cwq), casbk(cbk), casbq(cbq), hfmv(half), flmv(full) {}
 } // namespace Board

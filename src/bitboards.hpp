@@ -30,9 +30,11 @@ namespace Board {
         bool caswq;
         bool casbk;
         bool casbq;
+        int hfmv;
+        int flmv;
 
         BoardState();
-        BoardState(Bitboard ps, bool t, int et, bool cwk, bool cwq, bool cbk, bool cbq);
+        BoardState(Bitboard ps, bool t, int et, bool cwk, bool cwq, bool cbk, bool cbq, int half, int full);
     };
 } // namespace Board
 
