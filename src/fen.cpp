@@ -46,37 +46,37 @@ namespace FEN {
                 case '8':
                     break;
                 case 'P':
-                    wp &= (1LL << pos);
+                    wp |= (1LL << pos);
                     break;
                 case 'N':
-                    wk &= (1LL << pos);
+                    wk |= (1LL << pos);
                     break;
                 case 'B':
-                    wb &= (1LL << pos);
+                    wb |= (1LL << pos);
                     break;
                 case 'R':
-                    wr &= (1LL << pos);
+                    wr |= (1LL << pos);
                     break;
                 case 'Q':
-                    wq &= (1LL << pos);
+                    wq |= (1LL << pos);
                     break;
                 case 'K':
                     wking = pos;
                     break;
                 case 'p':
-                    bp &= (1LL << pos);
+                    bp |= (1LL << pos);
                     break;
                 case 'n':
-                    bk &= (1LL << pos);
+                    bk |= (1LL << pos);
                     break;
                 case 'b':
-                    bb &= (1LL << pos);
+                    bb |= (1LL << pos);
                     break;
                 case 'r':
-                    br &= (1LL << pos);
+                    br |= (1LL << pos);
                     break;
                 case 'q':
-                    bq &= (1LL << pos);
+                    bq |= (1LL << pos);
                     break;
                 case 'k':
                     bking = pos;
