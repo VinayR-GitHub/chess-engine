@@ -12,7 +12,7 @@ namespace Move {
                 file = Helper::file(king_pos);
                 rank = Helper::rank(king_pos);
                 if (rank != 7) {
-                    if (bs.pieces.black_pawns & (1LL << (king_pos + 7) | 1LL << (king_pos + 9))) {
+                    if ((bs.pieces.black_pawns & (1LL << (king_pos + 7)) && Helper::file(king_pos)) || (bs.pieces.black_pawns & (1LL << (king_pos + 9)) && Helper::file(king_pos) != 7)) {
                         return true;
                     }
                 }
@@ -21,7 +21,7 @@ namespace Move {
                 file = Helper::file(king_pos);
                 rank = Helper::rank(king_pos);
                 if (rank) {
-                    if (bs.pieces.white_pawns & (1LL << (king_pos - 7) | 1LL << (king_pos - 9))) {
+                    if ((bs.pieces.white_pawns & (1LL << (king_pos - 7)) && Helper::file(king_pos) != 7) || (bs.pieces.white_pawns & (1LL << (king_pos - 9)) && Helper::file(king_pos))) {
                         return true;
                     }
                 }
@@ -154,11 +154,88 @@ namespace Move {
                     break;
                 }
             }
+
+            // Kings
+            if (Helper::file(bs.pieces.wking_pos) - Helper::file(bs.pieces.bking_pos) == 1 || !(Helper::file(bs.pieces.wking_pos) - Helper::file(bs.pieces.bking_pos)) || Helper::file(bs.pieces.wking_pos) - Helper::file(bs.pieces.bking_pos) == -1) {
+                if (Helper::rank(bs.pieces.wking_pos) - Helper::rank(bs.pieces.bking_pos) == 1 || !(Helper::rank(bs.pieces.wking_pos) - Helper::rank(bs.pieces.bking_pos)) || Helper::rank(bs.pieces.wking_pos) - Helper::rank(bs.pieces.bking_pos) == -1) {
+                    return true;
+                }
+            }
             
             return false;
         }
     } // namespace Check
+
     std::vector<std::pair<int, int>> generate_moves(Board::BoardState bs) {
-        //
+        /** PROMOTION:
+         * When a promotion occurs, the move is legal/non-legal regardless of the piece being promoted to.
+         * Hence, the promotion piece IS NOT STORED.
+         * The piece can be iterated over during search.
+         */
+
+        std::vector<std::pair<int, int>> pseudo_legal_moves;
+        unsigned long long piece_locs = (bs.turn) ? bs.pieces.white_pawns | bs.pieces.white_knights | bs.pieces.white_bishops | bs.pieces.white_rooks | bs.pieces.white_queens | (1LL << bs.pieces.wking_pos) : bs.pieces.black_pawns | bs.pieces.black_knights | bs.pieces.black_bishops | bs.pieces.black_rooks | bs.pieces.black_queens | (1LL << bs.pieces.bking_pos);
+        unsigned long long enemies = (bs.turn) ? bs.pieces.black_pawns | bs.pieces.black_knights | bs.pieces.black_bishops | bs.pieces.black_rooks | bs.pieces.black_queens | (1LL << bs.pieces.bking_pos) : bs.pieces.white_pawns | bs.pieces.white_knights | bs.pieces.white_bishops | bs.pieces.white_rooks | bs.pieces.white_queens | (1LL << bs.pieces.wking_pos);
+        for (int pos = 0; pos < 64; ++pos) {
+            if (!(piece_locs & (1LL << pos))) {
+                break;
+            }
+            if (bs.turn) {
+                // Pawns
+                if (bs.pieces.white_pawns & (1LL << pos)) {
+                    pseudo_legal_moves.push_back(std::pair(pos, pos + 8));
+                    if (Helper::rank(pos) == 1) {
+                        pseudo_legal_moves.push_back(std::pair(pos, pos + 16));
+                    }
+                    // Captures
+                    if (enemies & (1LL << (pos + 7)) && Helper::file(pos)) {
+                        pseudo_legal_moves.push_back(std::pair(pos, pos + 7));
+                    }
+                    if (enemies & (1LL << (pos + 9)) && Helper::file(pos) != 7) {
+                        pseudo_legal_moves.push_back(std::pair(pos, pos + 9));
+                    }
+                    // En Passant
+                    if (bs.pieces.white_pawns & (1LL << (bs.ep_targ - 7)) && bs.ep_targ != 47) {
+                        pseudo_legal_moves.push_back(std::pair(bs.ep_targ - 7, bs.ep_targ));
+                    }
+                    if (bs.pieces.white_pawns & (1LL << (bs.ep_targ - 9)) && bs.ep_targ != 40) {
+                        pseudo_legal_moves.push_back(std::pair(bs.ep_targ - 9, bs.ep_targ));
+                    }
+                    break;
+                }
+                // Knights
+                if (bs.pieces.white_knights & (1LL << pos)) {
+                    //
+                    break;
+                }
+                // Orthogonal Sliders
+                if ((bs.pieces.white_rooks | bs.pieces.white_queens) & (1LL << pos)) {
+                    //
+                }
+                // Diagonal Sliders
+                if ((bs.pieces.white_bishops | bs.pieces.white_queens) & (1LL << pos)) {
+                    //
+                    break;
+                }
+                // Kings
+                if (pos == bs.pieces.wking_pos) {
+                    //
+                }
+            } else {
+                //
+            }
+        }
+
+        std::vector<std::pair<int, int>> legal_moves;
+        for (auto& move : pseudo_legal_moves) {
+            Board::BoardState b = bs;
+            b.update_state(move.first, move.second, 'Q');
+            b.turn = !b.turn;
+            if (!Check::is_check(b)) {
+                legal_moves.push_back(move);
+            }
+        }
+
+        return legal_moves;
     }
 } // namespace Move
