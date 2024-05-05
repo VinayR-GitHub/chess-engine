@@ -180,32 +180,68 @@ namespace Move {
             if (!(piece_locs & (1LL << pos))) {
                 break;
             }
+            int file = Helper::file(pos);
+            int rank = Helper::rank(pos);
             if (bs.turn) {
                 // Pawns
                 if (bs.pieces.white_pawns & (1LL << pos)) {
-                    pseudo_legal_moves.push_back(std::pair(pos, pos + 8));
-                    if (Helper::rank(pos) == 1) {
-                        pseudo_legal_moves.push_back(std::pair(pos, pos + 16));
+                    if (!(piece_locs & (1LL << (pos + 8)))) {
+                        pseudo_legal_moves.push_back(std::pair(pos, pos + 8));
+                        if (!(piece_locs & (1LL << (pos + 16))) && rank == 1) {
+                            pseudo_legal_moves.push_back(std::pair(pos, pos + 16));
+                        }
                     }
                     // Captures
-                    if (enemies & (1LL << (pos + 7)) && Helper::file(pos)) {
+                    if (enemies & (1LL << (pos + 7)) && file) {
                         pseudo_legal_moves.push_back(std::pair(pos, pos + 7));
                     }
-                    if (enemies & (1LL << (pos + 9)) && Helper::file(pos) != 7) {
+                    if (enemies & (1LL << (pos + 9)) && file != 7) {
                         pseudo_legal_moves.push_back(std::pair(pos, pos + 9));
-                    }
-                    // En Passant
-                    if (bs.pieces.white_pawns & (1LL << (bs.ep_targ - 7)) && bs.ep_targ != 47) {
-                        pseudo_legal_moves.push_back(std::pair(bs.ep_targ - 7, bs.ep_targ));
-                    }
-                    if (bs.pieces.white_pawns & (1LL << (bs.ep_targ - 9)) && bs.ep_targ != 40) {
-                        pseudo_legal_moves.push_back(std::pair(bs.ep_targ - 9, bs.ep_targ));
                     }
                     break;
                 }
                 // Knights
                 if (bs.pieces.white_knights & (1LL << pos)) {
-                    //
+                    if (rank < 7 && file < 6) {
+                        if (!(piece_locs & (1LL << (pos + 10)))) {
+                            pseudo_legal_moves.push_back(std::pair(pos, pos + 10));
+                        }
+                    }
+                    if (rank < 6 && file < 7) {
+                        if (!(piece_locs & (1LL << (pos + 17)))) {
+                            pseudo_legal_moves.push_back(std::pair(pos, pos + 17));
+                        }
+                    }
+                    if (rank < 6 && file) {
+                        if (!(piece_locs & (1LL << (pos + 15)))) {
+                            pseudo_legal_moves.push_back(std::pair(pos, pos + 15));
+                        }
+                    }
+                    if (rank < 7 && file > 1) {
+                        if (!(piece_locs & (1LL << (pos + 6)))) {
+                            pseudo_legal_moves.push_back(std::pair(pos, pos + 6));
+                        }
+                    }
+                    if (rank && file > 1) {
+                        if (!(piece_locs & (1LL << (pos - 10)))) {
+                            pseudo_legal_moves.push_back(std::pair(pos, pos - 10));
+                        }
+                    }
+                    if (rank > 1 && file) {
+                        if (!(piece_locs & (1LL << (pos - 17)))) {
+                            pseudo_legal_moves.push_back(std::pair(pos, pos - 17));
+                        }
+                    }
+                    if (rank > 1 && file < 7) {
+                        if (!(piece_locs & (1LL << (pos - 15)))) {
+                            pseudo_legal_moves.push_back(std::pair(pos, pos - 15));
+                        }
+                    }
+                    if (rank && file < 6) {
+                        if (!(piece_locs & (1LL << (pos - 6)))) {
+                            pseudo_legal_moves.push_back(std::pair(pos, pos - 6));
+                        }
+                    }
                     break;
                 }
                 // Orthogonal Sliders
@@ -224,6 +260,17 @@ namespace Move {
             } else {
                 //
             }
+        }
+        // En Passant
+        if (bs.turn) {
+            if (bs.pieces.white_pawns & (1LL << (bs.ep_targ - 7)) && bs.ep_targ != 47) {
+                pseudo_legal_moves.push_back(std::pair(bs.ep_targ - 7, bs.ep_targ));
+            }
+            if (bs.pieces.white_pawns & (1LL << (bs.ep_targ - 9)) && bs.ep_targ != 40) {
+                pseudo_legal_moves.push_back(std::pair(bs.ep_targ - 9, bs.ep_targ));
+            }
+        } else {
+            //
         }
 
         std::vector<std::pair<int, int>> legal_moves;
