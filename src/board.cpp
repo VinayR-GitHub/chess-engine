@@ -119,6 +119,17 @@ namespace Board {
     void BoardState::update_state(int orig, int dest, char prom) {
         unsigned long long ps = pieces.white_pawns | pieces.white_knights | pieces.white_bishops | pieces.white_rooks | pieces.white_queens | pieces.black_pawns | pieces.black_knights | pieces.black_bishops | pieces.black_rooks | pieces.black_queens;
         bool is_piece = ps & (1LL << dest);
+        if (is_piece) {
+            if (!dest) {
+                caswq = false;
+            } else if (dest == 7) {
+                caswk = false;
+            } else if (dest == 56) {
+                casbq = false;
+            } else if (dest == 63) {
+                casbk = false;
+            }
+        }
         if (turn) {
             ++flmv;
         }

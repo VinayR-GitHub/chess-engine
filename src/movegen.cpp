@@ -158,5 +158,7 @@ namespace Move {
             return false;
         }
     } // namespace Check
-    //
+    std::vector<std::pair<int, int>> generate_moves(Board::BoardState bs) {
+        //
+    }
 } // namespace Move
