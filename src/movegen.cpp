@@ -123,34 +123,34 @@ namespace Move {
                 diaga_mask |= bs.pieces.white_queens;
             }
             for (int i = 0; i < std::min(rank, file); ++i) {
-                if (diaga_mask & (1LL << (king_pos - 9 * i))) {
+                if (diaga_mask & (1LL << (king_pos - 9 * i - 9))) {
                     return true;
                 }
-                if (diagb_mask & (1LL << (king_pos - 9 * i))) {
+                if (diagb_mask & (1LL << (king_pos - 9 * i - 9))) {
                     break;
                 }
             }
             for (int i = 0; i < std::min(7 - file, 7 - rank); ++i) {
-                if (diaga_mask & (1LL << (king_pos + 9 * i))) {
+                if (diaga_mask & (1LL << (king_pos + 9 * i + 9))) {
                     return true;
                 }
-                if (diagb_mask & (1LL << (king_pos + 9 * i))) {
+                if (diagb_mask & (1LL << (king_pos + 9 * i + 9))) {
                     break;
                 }
             }
             for (int i = 0; i < std::min(7 - file, rank); ++i) {
-                if (diaga_mask & (1LL << (king_pos - 7 * i))) {
+                if (diaga_mask & (1LL << (king_pos - 7 * i - 7))) {
                     return true;
                 }
-                if (diagb_mask & (1LL << (king_pos - 7 * i))) {
+                if (diagb_mask & (1LL << (king_pos - 7 * i - 7))) {
                     break;
                 }
             }
             for (int i = 0; i < std::min(file, 7 - rank); ++i) {
-                if (diaga_mask & (1LL << (king_pos + 7 * i))) {
+                if (diaga_mask & (1LL << (king_pos + 7 * i + 7))) {
                     return true;
                 }
-                if (diagb_mask & (1LL << (king_pos + 7 * i))) {
+                if (diagb_mask & (1LL << (king_pos + 7 * i + 7))) {
                     break;
                 }
             }
@@ -174,8 +174,15 @@ namespace Move {
          */
 
         std::vector<std::pair<int, int>> pseudo_legal_moves;
-        unsigned long long piece_locs = (bs.turn) ? bs.pieces.white_pawns | bs.pieces.white_knights | bs.pieces.white_bishops | bs.pieces.white_rooks | bs.pieces.white_queens | (1LL << bs.pieces.wking_pos) : bs.pieces.black_pawns | bs.pieces.black_knights | bs.pieces.black_bishops | bs.pieces.black_rooks | bs.pieces.black_queens | (1LL << bs.pieces.bking_pos);
-        unsigned long long enemies = (bs.turn) ? bs.pieces.black_pawns | bs.pieces.black_knights | bs.pieces.black_bishops | bs.pieces.black_rooks | bs.pieces.black_queens | (1LL << bs.pieces.bking_pos) : bs.pieces.white_pawns | bs.pieces.white_knights | bs.pieces.white_bishops | bs.pieces.white_rooks | bs.pieces.white_queens | (1LL << bs.pieces.wking_pos);
+        unsigned long long piece_locs;
+        unsigned long long enemies;
+        if (bs.turn) {
+            piece_locs = bs.pieces.white_pawns | bs.pieces.white_knights | bs.pieces.white_bishops | bs.pieces.white_rooks | bs.pieces.white_queens | (1LL << bs.pieces.wking_pos);
+            enemies = bs.pieces.black_pawns | bs.pieces.black_knights | bs.pieces.black_bishops | bs.pieces.black_rooks | bs.pieces.black_queens | (1LL << bs.pieces.bking_pos);
+        } else {
+            piece_locs = bs.pieces.black_pawns | bs.pieces.black_knights | bs.pieces.black_bishops | bs.pieces.black_rooks | bs.pieces.black_queens | (1LL << bs.pieces.bking_pos);
+            enemies = bs.pieces.white_pawns | bs.pieces.white_knights | bs.pieces.white_bishops | bs.pieces.white_rooks | bs.pieces.white_queens | (1LL << bs.pieces.wking_pos);
+        }
         for (int pos = 0; pos < 64; ++pos) {
             if (!(piece_locs & (1LL << pos))) {
                 break;
@@ -200,6 +207,7 @@ namespace Move {
                     }
                     break;
                 }
+
                 // Knights
                 if (bs.pieces.white_knights & (1LL << pos)) {
                     if (rank < 7 && file < 6) {
@@ -244,23 +252,342 @@ namespace Move {
                     }
                     break;
                 }
+
                 // Orthogonal Sliders
                 if ((bs.pieces.white_rooks | bs.pieces.white_queens) & (1LL << pos)) {
-                    //
+                    unsigned long long orthb_mask = bs.pieces.white_pawns | bs.pieces.white_knights | bs.pieces.white_bishops | bs.pieces.white_rooks | bs.pieces.white_queens | (1LL << bs.pieces.wking_pos);
+                    unsigned long long ortha_mask = bs.pieces.black_pawns | bs.pieces.black_knights | bs.pieces.black_bishops | bs.pieces.black_rooks | bs.pieces.black_queens;
+                    for (int i = 0; i < file; ++i) {
+                        if (orthb_mask & (1LL << (pos - i - 1))) {
+                            break;
+                        }
+                        pseudo_legal_moves.push_back(std::pair(pos, pos - i - 1));
+                        if (ortha_mask & (1LL << (pos - i - 1))) {
+                            break;
+                        }
+                    }
+                    for (int i = 0; i < 7 - file; ++i) {
+                        if (orthb_mask & (1LL << (pos + i + 1))) {
+                            break;
+                        }
+                        pseudo_legal_moves.push_back(std::pair(pos, pos + i + 1));
+                        if (ortha_mask & (1LL << (pos + i + 1))) {
+                            break;
+                        }
+                    }
+                    for (int j = 0; j < file; ++j) {
+                        if (orthb_mask & (1LL << (pos - 8 * j - 8))) {
+                            break;
+                        }
+                        pseudo_legal_moves.push_back(std::pair(pos, pos - 8 * j - 8));
+                        if (ortha_mask & (1LL << (pos - 8 * j - 8))) {
+                            break;
+                        }
+                    }
+                    for (int j = 0; j < 7 - file; ++j) {
+                        if (orthb_mask & (1LL << (pos + 8 * j + 8))) {
+                            break;
+                        }
+                        pseudo_legal_moves.push_back(std::pair(pos, pos + 8 * j + 8));
+                        if (ortha_mask & (1LL << (pos + 8 * j + 8))) {
+                            break;
+                        }
+                    }
                 }
+
                 // Diagonal Sliders
                 if ((bs.pieces.white_bishops | bs.pieces.white_queens) & (1LL << pos)) {
-                    //
+                    unsigned long long diagb_mask = bs.pieces.white_pawns | bs.pieces.white_knights | bs.pieces.white_bishops | bs.pieces.white_rooks | bs.pieces.white_queens | (1LL << bs.pieces.wking_pos);
+                    unsigned long long diaga_mask = bs.pieces.black_pawns | bs.pieces.black_knights | bs.pieces.black_bishops | bs.pieces.black_rooks | bs.pieces.black_queens;
+                    for (int i = 0; i < std::min(rank, file); ++i) {
+                        if (diagb_mask & (1LL << (pos - 9 * i - 9))) {
+                            break;
+                        }
+                        pseudo_legal_moves.push_back(std::pair(pos, pos - 9 * i - 9));
+                        if (diaga_mask & (1LL << (pos - 9 * i - 9))) {
+                            break;
+                        }
+                    }
+                    for (int i = 0; i < std::min(7 - rank, 7 - file); ++i) {
+                        if (diagb_mask & (1LL << (pos + 9 * i + 9))) {
+                            break;
+                        }
+                        pseudo_legal_moves.push_back(std::pair(pos, pos + 9 * i + 9));
+                        if (diaga_mask & (1LL << (pos + 9 * i + 9))) {
+                            break;
+                        }
+                    }
+                    for (int i = 0; i < std::min(rank, 7 - file); ++i) {
+                        if (diagb_mask & (1LL << (pos - 7 * i - 7))) {
+                            break;
+                        }
+                        pseudo_legal_moves.push_back(std::pair(pos, pos - 7 * i - 7));
+                        if (diaga_mask & (1LL << (pos - 7 * i - 7))) {
+                            break;
+                        }
+                    }
+                    for (int i = 0; i < std::min(7 - rank, file); ++i) {
+                        if (diagb_mask & (1LL << (pos + 7 * i + 7))) {
+                            break;
+                        }
+                        pseudo_legal_moves.push_back(std::pair(pos, pos + 7 * i + 7));
+                        if (diaga_mask & (1LL << (pos + 7 * i + 7))) {
+                            break;
+                        }
+                    }
                     break;
                 }
-                // Kings
-                if (pos == bs.pieces.wking_pos) {
-                    //
-                }
             } else {
-                //
+                // Pawns
+                if (bs.pieces.black_pawns & (1LL << pos)) {
+                    if (!(piece_locs & (1LL << (pos - 8)))) {
+                        pseudo_legal_moves.push_back(std::pair(pos, pos - 8));
+                        if (!(piece_locs & (1LL << (pos - 16))) && rank == 6) {
+                            pseudo_legal_moves.push_back(std::pair(pos, pos - 16));
+                        }
+                    }
+                    // Captures
+                    if (enemies & (1LL << (pos - 7)) && file != 7) {
+                        pseudo_legal_moves.push_back(std::pair(pos, pos - 7));
+                    }
+                    if (enemies & (1LL << (pos - 9)) && file) {
+                        pseudo_legal_moves.push_back(std::pair(pos, pos - 9));
+                    }
+                    break;
+                }
+
+                // Knights
+                if (bs.pieces.black_knights & (1LL << pos)) {
+                    if (rank < 7 && file < 6) {
+                        if (!(piece_locs & (1LL << (pos + 10)))) {
+                            pseudo_legal_moves.push_back(std::pair(pos, pos + 10));
+                        }
+                    }
+                    if (rank < 6 && file < 7) {
+                        if (!(piece_locs & (1LL << (pos + 17)))) {
+                            pseudo_legal_moves.push_back(std::pair(pos, pos + 17));
+                        }
+                    }
+                    if (rank < 6 && file) {
+                        if (!(piece_locs & (1LL << (pos + 15)))) {
+                            pseudo_legal_moves.push_back(std::pair(pos, pos + 15));
+                        }
+                    }
+                    if (rank < 7 && file > 1) {
+                        if (!(piece_locs & (1LL << (pos + 6)))) {
+                            pseudo_legal_moves.push_back(std::pair(pos, pos + 6));
+                        }
+                    }
+                    if (rank && file > 1) {
+                        if (!(piece_locs & (1LL << (pos - 10)))) {
+                            pseudo_legal_moves.push_back(std::pair(pos, pos - 10));
+                        }
+                    }
+                    if (rank > 1 && file) {
+                        if (!(piece_locs & (1LL << (pos - 17)))) {
+                            pseudo_legal_moves.push_back(std::pair(pos, pos - 17));
+                        }
+                    }
+                    if (rank > 1 && file < 7) {
+                        if (!(piece_locs & (1LL << (pos - 15)))) {
+                            pseudo_legal_moves.push_back(std::pair(pos, pos - 15));
+                        }
+                    }
+                    if (rank && file < 6) {
+                        if (!(piece_locs & (1LL << (pos - 6)))) {
+                            pseudo_legal_moves.push_back(std::pair(pos, pos - 6));
+                        }
+                    }
+                    break;
+                }
+
+                // Orthogonal Sliders
+                if ((bs.pieces.black_rooks | bs.pieces.black_queens) & (1LL << pos)) {
+                    unsigned long long orthb_mask = bs.pieces.black_pawns | bs.pieces.black_knights | bs.pieces.black_bishops | bs.pieces.black_rooks | bs.pieces.black_queens | (1LL << bs.pieces.bking_pos);
+                    unsigned long long ortha_mask = bs.pieces.white_pawns | bs.pieces.white_knights | bs.pieces.white_bishops | bs.pieces.white_rooks | bs.pieces.white_queens;
+                    for (int i = 0; i < file; ++i) {
+                        if (orthb_mask & (1LL << (pos - i - 1))) {
+                            break;
+                        }
+                        pseudo_legal_moves.push_back(std::pair(pos, pos - i - 1));
+                        if (ortha_mask & (1LL << (pos - i - 1))) {
+                            break;
+                        }
+                    }
+                    for (int i = 0; i < 7 - file; ++i) {
+                        if (orthb_mask & (1LL << (pos + i + 1))) {
+                            break;
+                        }
+                        pseudo_legal_moves.push_back(std::pair(pos, pos + i + 1));
+                        if (ortha_mask & (1LL << (pos + i + 1))) {
+                            break;
+                        }
+                    }
+                    for (int j = 0; j < file; ++j) {
+                        if (orthb_mask & (1LL << (pos - 8 * j - 8))) {
+                            break;
+                        }
+                        pseudo_legal_moves.push_back(std::pair(pos, pos - 8 * j - 8));
+                        if (ortha_mask & (1LL << (pos - 8 * j - 8))) {
+                            break;
+                        }
+                    }
+                    for (int j = 0; j < 7 - file; ++j) {
+                        if (orthb_mask & (1LL << (pos + 8 * j + 8))) {
+                            break;
+                        }
+                        pseudo_legal_moves.push_back(std::pair(pos, pos + 8 * j + 8));
+                        if (ortha_mask & (1LL << (pos + 8 * j + 8))) {
+                            break;
+                        }
+                    }
+                }
+
+                // Diagonal Sliders
+                if ((bs.pieces.white_bishops | bs.pieces.white_queens) & (1LL << pos)) {
+                    unsigned long long diagb_mask = bs.pieces.black_pawns | bs.pieces.black_knights | bs.pieces.black_bishops | bs.pieces.black_rooks | bs.pieces.black_queens | (1LL << bs.pieces.bking_pos);
+                    unsigned long long diaga_mask = bs.pieces.white_pawns | bs.pieces.white_knights | bs.pieces.white_bishops | bs.pieces.white_rooks | bs.pieces.white_queens;
+                    for (int i = 0; i < std::min(rank, file); ++i) {
+                        if (diagb_mask & (1LL << (pos - 9 * i - 9))) {
+                            break;
+                        }
+                        pseudo_legal_moves.push_back(std::pair(pos, pos - 9 * i - 9));
+                        if (diaga_mask & (1LL << (pos - 9 * i - 9))) {
+                            break;
+                        }
+                    }
+                    for (int i = 0; i < std::min(7 - rank, 7 - file); ++i) {
+                        if (diagb_mask & (1LL << (pos + 9 * i + 9))) {
+                            break;
+                        }
+                        pseudo_legal_moves.push_back(std::pair(pos, pos + 9 * i + 9));
+                        if (diaga_mask & (1LL << (pos + 9 * i + 9))) {
+                            break;
+                        }
+                    }
+                    for (int i = 0; i < std::min(rank, 7 - file); ++i) {
+                        if (diagb_mask & (1LL << (pos - 7 * i - 7))) {
+                            break;
+                        }
+                        pseudo_legal_moves.push_back(std::pair(pos, pos - 7 * i - 7));
+                        if (diaga_mask & (1LL << (pos - 7 * i - 7))) {
+                            break;
+                        }
+                    }
+                    for (int i = 0; i < std::min(7 - rank, file); ++i) {
+                        if (diagb_mask & (1LL << (pos + 7 * i + 7))) {
+                            break;
+                        }
+                        pseudo_legal_moves.push_back(std::pair(pos, pos + 7 * i + 7));
+                        if (diaga_mask & (1LL << (pos + 7 * i + 7))) {
+                            break;
+                        }
+                    }
+                    break;
+                }
             }
         }
+
+        // Kings
+        int kwfile = Helper::file(bs.pieces.wking_pos);
+        int kwrank = Helper::rank(bs.pieces.wking_pos);
+        int kbfile = Helper::file(bs.pieces.bking_pos);
+        int kbrank = Helper::rank(bs.pieces.bking_pos);
+        if (kwfile) {
+            if (!(piece_locs & (1LL << (bs.pieces.wking_pos - 1)))) {
+                pseudo_legal_moves.push_back(std::pair(bs.pieces.wking_pos, bs.pieces.wking_pos - 1));
+            }
+            if (kwrank) {
+                if (!(piece_locs & (1LL << (bs.pieces.wking_pos - 9)))) {
+                    pseudo_legal_moves.push_back(std::pair(bs.pieces.wking_pos, bs.pieces.wking_pos - 9));
+                }
+            }
+        }
+        if (kwrank) {
+            if (!(piece_locs & (1LL << (bs.pieces.wking_pos - 8)))) {
+                pseudo_legal_moves.push_back(std::pair(bs.pieces.wking_pos, bs.pieces.wking_pos - 8));
+            }
+            if (kwfile < 7) {
+                if (!(piece_locs & (1LL << (bs.pieces.wking_pos - 7)))) {
+                    pseudo_legal_moves.push_back(std::pair(bs.pieces.wking_pos, bs.pieces.wking_pos - 7));
+                }
+            }
+        }
+        if (kwfile < 7) {
+            if (!(piece_locs & (1LL << (bs.pieces.wking_pos + 1)))) {
+                pseudo_legal_moves.push_back(std::pair(bs.pieces.wking_pos, bs.pieces.wking_pos + 1));
+            }
+            if (kwrank < 7) {
+                if (!(piece_locs & (1LL << (bs.pieces.wking_pos + 9)))) {
+                    pseudo_legal_moves.push_back(std::pair(bs.pieces.wking_pos, bs.pieces.wking_pos + 9));
+                }
+            }
+        }
+        if (kwrank < 7) {
+            if (!(piece_locs & (1LL << (bs.pieces.wking_pos + 8)))) {
+                pseudo_legal_moves.push_back(std::pair(bs.pieces.wking_pos, bs.pieces.wking_pos + 8));
+            }
+            if (kwfile) {
+                if (!(piece_locs & (1LL << (bs.pieces.wking_pos + 7)))) {
+                    pseudo_legal_moves.push_back(std::pair(bs.pieces.wking_pos, bs.pieces.wking_pos + 7));
+                }
+            }
+        }
+        if (kbfile) {
+            if (!(piece_locs & (1LL << (bs.pieces.bking_pos - 1)))) {
+                pseudo_legal_moves.push_back(std::pair(bs.pieces.bking_pos, bs.pieces.bking_pos - 1));
+            }
+            if (kbrank) {
+                if (!(piece_locs & (1LL << (bs.pieces.bking_pos - 9)))) {
+                    pseudo_legal_moves.push_back(std::pair(bs.pieces.bking_pos, bs.pieces.bking_pos - 9));
+                }
+            }
+        }
+        if (kbrank) {
+            if (!(piece_locs & (1LL << (bs.pieces.bking_pos - 8)))) {
+                pseudo_legal_moves.push_back(std::pair(bs.pieces.bking_pos, bs.pieces.bking_pos - 8));
+            }
+            if (kbfile < 7) {
+                if (!(piece_locs & (1LL << (bs.pieces.bking_pos - 7)))) {
+                    pseudo_legal_moves.push_back(std::pair(bs.pieces.bking_pos, bs.pieces.bking_pos - 7));
+                }
+            }
+        }
+        if (kbfile < 7) {
+            if (!(piece_locs & (1LL << (bs.pieces.bking_pos + 1)))) {
+                pseudo_legal_moves.push_back(std::pair(bs.pieces.bking_pos, bs.pieces.bking_pos + 1));
+            }
+            if (kbrank < 7) {
+                if (!(piece_locs & (1LL << (bs.pieces.bking_pos + 9)))) {
+                    pseudo_legal_moves.push_back(std::pair(bs.pieces.bking_pos, bs.pieces.bking_pos + 9));
+                }
+            }
+        }
+        if (kbrank < 7) {
+            if (!(piece_locs & (1LL << (bs.pieces.bking_pos + 8)))) {
+                pseudo_legal_moves.push_back(std::pair(bs.pieces.bking_pos, bs.pieces.bking_pos + 8));
+            }
+            if (kbfile) {
+                if (!(piece_locs & (1LL << (bs.pieces.bking_pos + 7)))) {
+                    pseudo_legal_moves.push_back(std::pair(bs.pieces.bking_pos, bs.pieces.bking_pos + 7));
+                }
+            }
+        }
+
+        // Castling
+        if (bs.caswk) {
+            pseudo_legal_moves.push_back(std::pair(4, 6));
+        }
+        if (bs.caswq) {
+            pseudo_legal_moves.push_back(std::pair(4, 2));
+        }
+        if (bs.casbk) {
+            pseudo_legal_moves.push_back(std::pair(60, 62));
+        }
+        if (bs.casbq) {
+            pseudo_legal_moves.push_back(std::pair(60, 58));
+        }
+
         // En Passant
         if (bs.turn) {
             if (bs.pieces.white_pawns & (1LL << (bs.ep_targ - 7)) && bs.ep_targ != 47) {
@@ -270,7 +597,14 @@ namespace Move {
                 pseudo_legal_moves.push_back(std::pair(bs.ep_targ - 9, bs.ep_targ));
             }
         } else {
-            //
+            if (bs.ep_targ != 64) {
+                if (bs.pieces.black_pawns & (1LL << (bs.ep_targ + 7)) && bs.ep_targ != 16) {
+                    pseudo_legal_moves.push_back(std::pair(bs.ep_targ + 7, bs.ep_targ));
+                }
+                if (bs.pieces.black_pawns & (1LL << (bs.ep_targ + 9)) && bs.ep_targ != 23) {
+                    pseudo_legal_moves.push_back(std::pair(bs.ep_targ + 9, bs.ep_targ));
+                }
+            }
         }
 
         std::vector<std::pair<int, int>> legal_moves;

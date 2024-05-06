@@ -89,16 +89,16 @@ namespace FEN {
         bool caswq = false;
         bool casbk = false;
         bool casbq = false;
-        if (fen3.find("K")) {
+        if (fen3.find("K") && bo.wking_pos == 4) {
             caswk = true;
         }
-        if (fen3.find("Q")) {
+        if (fen3.find("Q") && bo.wking_pos == 4) {
             caswq = true;
         }
-        if (fen3.find("k")) {
+        if (fen3.find("k") && bo.bking_pos == 60) {
             casbk = true;
         }
-        if (fen3.find("q")) {
+        if (fen3.find("q") && bo.bking_pos == 60) {
             casbq = true;
         }
 
