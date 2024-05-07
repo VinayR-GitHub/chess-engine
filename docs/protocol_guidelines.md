@@ -6,7 +6,7 @@ Hence, a separate protocol is to be used prior to an eventual integration with U
 
 ## Protocol Commands
 
-`xxp`: initialises the ___ protocol.
+`ocp`: initialises the Osteichthyes-Chess protocol.
 `boardinit[]`: initialises the board to the starting position.
 `boardinit FEN`: initialises the board to the `FEN` string provided.
 `assign COL`: tells the engine its colour will be `COL` (`W` or `B`).
@@ -22,7 +22,7 @@ Hence, a separate protocol is to be used prior to an eventual integration with U
 
 ## Protocol Responses
 
-`xxpok`: responds to initialisation request.
+`ocpok`: responds to initialisation request.
 `boardok`: completed board initialisation.
 `assignok`: completed colour assigning.
 `started`: confirms game has started and thinking is active.

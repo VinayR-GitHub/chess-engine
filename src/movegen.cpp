@@ -176,20 +176,16 @@ namespace Move {
         std::vector<std::pair<int, int>> pseudo_legal_moves;
         unsigned long long piece_locs;
         unsigned long long enemies;
+
         if (bs.turn) {
             piece_locs = bs.pieces.white_pawns | bs.pieces.white_knights | bs.pieces.white_bishops | bs.pieces.white_rooks | bs.pieces.white_queens | (1LL << bs.pieces.wking_pos);
             enemies = bs.pieces.black_pawns | bs.pieces.black_knights | bs.pieces.black_bishops | bs.pieces.black_rooks | bs.pieces.black_queens | (1LL << bs.pieces.bking_pos);
-        } else {
-            piece_locs = bs.pieces.black_pawns | bs.pieces.black_knights | bs.pieces.black_bishops | bs.pieces.black_rooks | bs.pieces.black_queens | (1LL << bs.pieces.bking_pos);
-            enemies = bs.pieces.white_pawns | bs.pieces.white_knights | bs.pieces.white_bishops | bs.pieces.white_rooks | bs.pieces.white_queens | (1LL << bs.pieces.wking_pos);
-        }
-        for (int pos = 0; pos < 64; ++pos) {
-            if (!(piece_locs & (1LL << pos))) {
-                break;
-            }
-            int file = Helper::file(pos);
-            int rank = Helper::rank(pos);
-            if (bs.turn) {
+            for (int pos = 0; pos < 64; ++pos) {
+                if (!(piece_locs & (1LL << pos))) {
+                    continue;
+                }
+                int file = Helper::file(pos);
+                int rank = Helper::rank(pos);
                 // Pawns
                 if (bs.pieces.white_pawns & (1LL << pos)) {
                     if (!(piece_locs & (1LL << (pos + 8)))) {
@@ -205,7 +201,7 @@ namespace Move {
                     if (enemies & (1LL << (pos + 9)) && file != 7) {
                         pseudo_legal_moves.push_back(std::pair(pos, pos + 9));
                     }
-                    break;
+                    continue;
                 }
 
                 // Knights
@@ -250,7 +246,7 @@ namespace Move {
                             pseudo_legal_moves.push_back(std::pair(pos, pos - 6));
                         }
                     }
-                    break;
+                    continue;
                 }
 
                 // Orthogonal Sliders
@@ -335,9 +331,18 @@ namespace Move {
                             break;
                         }
                     }
-                    break;
+                    continue;
                 }
-            } else {
+            }
+        } else {
+            piece_locs = bs.pieces.black_pawns | bs.pieces.black_knights | bs.pieces.black_bishops | bs.pieces.black_rooks | bs.pieces.black_queens | (1LL << bs.pieces.bking_pos);
+            enemies = bs.pieces.white_pawns | bs.pieces.white_knights | bs.pieces.white_bishops | bs.pieces.white_rooks | bs.pieces.white_queens | (1LL << bs.pieces.wking_pos);
+            for (int pos = 0; pos < 64; ++pos) {
+                if (!(piece_locs & (1LL << pos))) {
+                    continue;
+                }
+                int file = Helper::file(pos);
+                int rank = Helper::rank(pos);
                 // Pawns
                 if (bs.pieces.black_pawns & (1LL << pos)) {
                     if (!(piece_locs & (1LL << (pos - 8)))) {
@@ -353,7 +358,7 @@ namespace Move {
                     if (enemies & (1LL << (pos - 9)) && file) {
                         pseudo_legal_moves.push_back(std::pair(pos, pos - 9));
                     }
-                    break;
+                    continue;
                 }
 
                 // Knights
@@ -398,7 +403,7 @@ namespace Move {
                             pseudo_legal_moves.push_back(std::pair(pos, pos - 6));
                         }
                     }
-                    break;
+                    continue;
                 }
 
                 // Orthogonal Sliders
@@ -483,7 +488,7 @@ namespace Move {
                             break;
                         }
                     }
-                    break;
+                    continue;
                 }
             }
         }

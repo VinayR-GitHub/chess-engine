@@ -3,6 +3,7 @@
 
 #include "helper.hpp"
 #include "board.hpp"
+#include "movegen.hpp"
 #include <array>
 #include <cmath>
 
