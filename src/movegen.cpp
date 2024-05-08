@@ -168,9 +168,12 @@ namespace Move {
 
     std::vector<std::pair<int, int>> generate_moves(Board::BoardState bs) {
         /** PROMOTION:
-         * When a promotion occurs, the move is legal/non-legal regardless of the piece being promoted to.
-         * Hence, the promotion piece IS NOT STORED.
-         * The piece can be iterated over during search.
+         * When a promotion occurs, the move requires an additional piece of information to be deduced.
+         * Hence, we denote promotion to each piece by adding the number below to the ->second of a given move:
+         * Knight: 0
+         * Bishop: 64
+         * Rook: 128
+         * Queen: 192
          */
 
         std::vector<std::pair<int, int>> pseudo_legal_moves;
@@ -190,6 +193,11 @@ namespace Move {
                 if (bs.pieces.white_pawns & (1LL << pos)) {
                     if (!(piece_locs & (1LL << (pos + 8)))) {
                         pseudo_legal_moves.push_back(std::pair(pos, pos + 8));
+                        if (rank == 6) {
+                            pseudo_legal_moves.push_back(std::pair(pos, pos + 72));
+                            pseudo_legal_moves.push_back(std::pair(pos, pos + 136));
+                            pseudo_legal_moves.push_back(std::pair(pos, pos + 200));
+                        }
                         if (!(piece_locs & (1LL << (pos + 16))) && rank == 1) {
                             pseudo_legal_moves.push_back(std::pair(pos, pos + 16));
                         }
@@ -347,6 +355,11 @@ namespace Move {
                 if (bs.pieces.black_pawns & (1LL << pos)) {
                     if (!(piece_locs & (1LL << (pos - 8)))) {
                         pseudo_legal_moves.push_back(std::pair(pos, pos - 8));
+                        if (rank == 1) {
+                            pseudo_legal_moves.push_back(std::pair(pos, pos + 56));
+                            pseudo_legal_moves.push_back(std::pair(pos, pos + 120));
+                            pseudo_legal_moves.push_back(std::pair(pos, pos + 184));
+                        }
                         if (!(piece_locs & (1LL << (pos - 16))) && rank == 6) {
                             pseudo_legal_moves.push_back(std::pair(pos, pos - 16));
                         }

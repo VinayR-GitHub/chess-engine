@@ -170,6 +170,13 @@ namespace Eval {
         return mp;
     }
     int total_millipawn(Board::BoardState bs) {
-        return piece_millipawn(bs.pieces) + posit_millipawn(bs.pieces) + activ_millipawn(bs);
+        switch (Conclusion::is_over(bs).first) {
+            case 1:
+                return INT_MAX;
+            case -1:
+                return INT_MIN;
+            case 0:
+                return piece_millipawn(bs.pieces) + posit_millipawn(bs.pieces) + activ_millipawn(bs);
+        }
     }
 } // namespace Eval

@@ -15,6 +15,8 @@ namespace Helper {
     
     std::string coord(int file, int rank);
     std::string coord(int pos);
+
+    char promotion_piece(int dest);
 } // namespace Helper
 
 #endif // #ifndef HELPER_HPP_

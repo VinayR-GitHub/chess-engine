@@ -32,7 +32,7 @@ namespace Conclusion {
         int move_num = Move::generate_moves(bs).size();
         if (!move_num) {
             if (Move::Check::is_check(bs)) {
-                return std::pair(0, "CHECKMATE");
+                return std::pair((bs.turn) ? -1 : 1, "CHECKMATE");
             } else {
                 return std::pair(0, "STALEMATE");
             }

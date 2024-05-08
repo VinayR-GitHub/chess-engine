@@ -4,8 +4,10 @@
 #include "helper.hpp"
 #include "board.hpp"
 #include "movegen.hpp"
+#include "gameend.hpp"
 #include <array>
 #include <cmath>
+#include <climits>
 
 namespace Eval {
     extern const int Wpawn_table[8][8];

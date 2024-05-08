@@ -34,4 +34,17 @@ namespace Helper {
         res += (pos >> 3 + 49);
         return res;
     }
+
+    char promotion_piece(int dest) {
+        switch (dest / 64) {
+            case 0:
+                return 'N';
+            case 1:
+                return 'B';
+            case 2:
+                return 'R';
+            case 3:
+                return 'Q';
+        }
+    }
 } // namespace Helper
