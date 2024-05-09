@@ -4,6 +4,7 @@
 #include "helper.hpp"
 #include "board.hpp"
 #include "movegen.hpp"
+#include <string>
 
 namespace Conclusion {
     std::pair<int, std::string> is_over(Board::BoardState bs);

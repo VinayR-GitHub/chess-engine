@@ -2,123 +2,123 @@
 
 namespace Board {
     Bitboard::Bitboard():
-        white_pawns(0x0000000000ff00LL), black_pawns(0x00ff000000000000LL), white_knights(0x0000000000000042LL), black_knights(0x4200000000000000LL), white_bishops(0x0000000000000024LL), black_bishops(0x2400000000000000LL), white_rooks(0x0000000000000081LL), black_rooks(0x8100000000000000LL), white_queens(0x0000000000000008LL), black_queens(0x0800000000000000LL), wking_pos(4), bking_pos(60) {}
+        white_pawns(0x0000000000ff00ULL), black_pawns(0x00ff000000000000ULL), white_knights(0x0000000000000042ULL), black_knights(0x4200000000000000ULL), white_bishops(0x0000000000000024ULL), black_bishops(0x2400000000000000ULL), white_rooks(0x0000000000000081ULL), black_rooks(0x8100000000000000ULL), white_queens(0x0000000000000008ULL), black_queens(0x0800000000000000ULL), wking_pos(4), bking_pos(60) {}
     Bitboard::Bitboard(unsigned long long wp, unsigned long long bp, unsigned long long wk, unsigned long long bk, unsigned long long wb, unsigned long long bb, unsigned long long wr, unsigned long long br, unsigned long long wq, unsigned long long bq, int kingw, int kingb):
         white_pawns(wp), black_pawns(bp), white_knights(wk), black_knights(bk), white_bishops(wb), black_bishops(bb), white_rooks(wr), black_rooks(br), white_queens(wq), black_queens(bq), wking_pos(kingw), bking_pos(kingb) {}
 
     BoardState::BoardState():
         pieces(Bitboard()), turn(true), ep_targ(64), caswk(true), caswq(true), casbk(true), casbq(true) {}
-    BoardState::BoardState(Bitboard ps, bool t, int et, bool cwk, bool cwq, bool cbk, bool cbq, int half, int full):
-        pieces(ps), turn(t), ep_targ(et), caswk(cwk), caswq(cwq), casbk(cbk), casbq(cbq), hfmv(half), flmv(full) {}
+    BoardState::BoardState(Bitboard ps, bool t, int et, bool cwk, bool cwq, bool cbk, bool cbq, int half, int fuULL):
+        pieces(ps), turn(t), ep_targ(et), caswk(cwk), caswq(cwq), casbk(cbk), casbq(cbq), hfmv(half), flmv(fuULL) {}
     
     void Bitboard::update_board(int orig, int dest, char prom) {
         unsigned long long pieces = white_pawns | white_knights | white_bishops | white_rooks | white_queens | black_pawns | black_knights | black_bishops | black_rooks | black_queens;
-        bool is_piece = pieces & (1LL << dest);
-        white_pawns &= ~(1LL << dest);
-        white_knights &= ~(1LL << dest);
-        white_bishops &= ~(1LL << dest);
-        white_rooks &= ~(1LL << dest);
-        white_queens &= ~(1LL << dest);
-        black_pawns &= ~(1LL << dest);
-        black_knights &= ~(1LL << dest);
-        black_bishops &= ~(1LL << dest);
-        black_rooks &= ~(1LL << dest);
-        black_queens &= ~(1LL << dest);
+        bool is_piece = pieces & (1ULL << dest);
+        white_pawns &= ~(1ULL << dest);
+        white_knights &= ~(1ULL << dest);
+        white_bishops &= ~(1ULL << dest);
+        white_rooks &= ~(1ULL << dest);
+        white_queens &= ~(1ULL << dest);
+        black_pawns &= ~(1ULL << dest);
+        black_knights &= ~(1ULL << dest);
+        black_bishops &= ~(1ULL << dest);
+        black_rooks &= ~(1ULL << dest);
+        black_queens &= ~(1ULL << dest);
         
-        if (white_pawns & (1LL << orig)) {
-            white_pawns &= ~(1LL << orig);
+        if (white_pawns & (1ULL << orig)) {
+            white_pawns &= ~(1ULL << orig);
             if (!is_piece && (dest - orig) & 0b111) {
-                black_pawns &= ~(1LL << (dest - 8));
+                black_pawns &= ~(1ULL << (dest - 8));
             }
             if (Helper::rank(dest) == 7) {
                 switch (prom) {
                     case 'N':
-                        white_knights |= (1LL << dest);
+                        white_knights |= (1ULL << dest);
                         break;
                     case 'B':
-                        white_bishops |= (1LL << dest);
+                        white_bishops |= (1ULL << dest);
                         break;
                     case 'R':
-                        white_rooks |= (1LL << dest);
+                        white_rooks |= (1ULL << dest);
                         break;
                     case 'Q':
-                        white_queens |= (1LL << dest);
+                        white_queens |= (1ULL << dest);
                         break;
                 }
             } else {
-                white_pawns |= (1LL << dest);
+                white_pawns |= (1ULL << dest);
             }
-        } else if (black_pawns & (1LL << orig)) {
-            black_pawns &= ~(1LL << orig);
+        } else if (black_pawns & (1ULL << orig)) {
+            black_pawns &= ~(1ULL << orig);
             if (!is_piece && (dest - orig) & 0b111) {
-                white_pawns &= ~(1LL << (dest + 8));
+                white_pawns &= ~(1ULL << (dest + 8));
             }
             if (!Helper::rank(dest)) {
                 switch (prom) {
                     case 'N':
-                        black_knights |= (1LL << dest);
+                        black_knights |= (1ULL << dest);
                         break;
                     case 'B':
-                        black_bishops |= (1LL << dest);
+                        black_bishops |= (1ULL << dest);
                         break;
                     case 'R':
-                        black_rooks |= (1LL << dest);
+                        black_rooks |= (1ULL << dest);
                         break;
                     case 'Q':
-                        black_queens |= (1LL << dest);
+                        black_queens |= (1ULL << dest);
                         break;
                 }
             } else {
-                black_pawns |= (1LL << dest);
+                black_pawns |= (1ULL << dest);
             }
-        } else if (white_knights & (1LL << orig)) {
-            white_knights &= ~(1LL << orig);
-            white_knights |= (1LL << dest);
-        } else if (black_knights & (1LL << orig)) {
-            black_knights &= ~(1LL << orig);
-            black_knights |= (1LL << dest);
-        } else if (white_bishops & (1LL << orig)) {
-            white_bishops &= ~(1LL << orig);
-            white_bishops |= (1LL << dest);
-        } else if (black_bishops & (1LL << orig)) {
-            black_bishops &= ~(1LL << orig);
-            black_bishops |= (1LL << dest);
-        } else if (white_rooks & (1LL << orig)) {
-            white_rooks &= ~(1LL << orig);
-            white_rooks |= (1LL << dest);
-        } else if (black_rooks & (1LL << orig)) {
-            black_rooks &= ~(1LL << orig);
-            black_rooks |= (1LL << dest);
-        } else if (white_queens & (1LL << orig)) {
-            white_queens &= ~(1LL << orig);
-            white_queens |= (1LL << dest);
-        } else if (black_queens & (1LL << orig)) {
-            black_queens &= ~(1LL << orig);
-            black_queens |= (1LL << dest);
+        } else if (white_knights & (1ULL << orig)) {
+            white_knights &= ~(1ULL << orig);
+            white_knights |= (1ULL << dest);
+        } else if (black_knights & (1ULL << orig)) {
+            black_knights &= ~(1ULL << orig);
+            black_knights |= (1ULL << dest);
+        } else if (white_bishops & (1ULL << orig)) {
+            white_bishops &= ~(1ULL << orig);
+            white_bishops |= (1ULL << dest);
+        } else if (black_bishops & (1ULL << orig)) {
+            black_bishops &= ~(1ULL << orig);
+            black_bishops |= (1ULL << dest);
+        } else if (white_rooks & (1ULL << orig)) {
+            white_rooks &= ~(1ULL << orig);
+            white_rooks |= (1ULL << dest);
+        } else if (black_rooks & (1ULL << orig)) {
+            black_rooks &= ~(1ULL << orig);
+            black_rooks |= (1ULL << dest);
+        } else if (white_queens & (1ULL << orig)) {
+            white_queens &= ~(1ULL << orig);
+            white_queens |= (1ULL << dest);
+        } else if (black_queens & (1ULL << orig)) {
+            black_queens &= ~(1ULL << orig);
+            black_queens |= (1ULL << dest);
         } else if (orig == wking_pos) {
             wking_pos = dest;
             if (orig - dest == 2) {
-                white_rooks &= ~1LL; // 2^0
-                white_rooks |= 8LL; // 2^3
+                white_rooks &= ~1ULL; // 2^0
+                white_rooks |= 8ULL; // 2^3
             } else if (dest - orig == 2) {
-                white_rooks &= ~128LL; // 2^7
-                white_rooks |= 32LL; // 2^5
+                white_rooks &= ~128ULL; // 2^7
+                white_rooks |= 32ULL; // 2^5
             }
         } else if (orig == bking_pos) {
             bking_pos = dest;
             if (orig - dest == 2) {
-                black_rooks &= ~72057594037927936LL; // 2^56
-                black_rooks |= 576460752303423488LL; // 2^59
+                black_rooks &= ~72057594037927936ULL; // 2^56
+                black_rooks |= 576460752303423488ULL; // 2^59
             } else if (dest - orig == 2) {
-                black_rooks &= ~9223372036854775808LL; // 2^63
-                black_rooks |= 2305843009213693952LL; // 2^61
+                black_rooks &= ~9223372036854775808ULL; // 2^63
+                black_rooks |= 2305843009213693952ULL; // 2^61
             }
         }
     }
 
     void BoardState::update_state(int orig, int dest, char prom) {
         unsigned long long ps = pieces.white_pawns | pieces.white_knights | pieces.white_bishops | pieces.white_rooks | pieces.white_queens | pieces.black_pawns | pieces.black_knights | pieces.black_bishops | pieces.black_rooks | pieces.black_queens;
-        bool is_piece = ps & (1LL << dest);
+        bool is_piece = ps & (1ULL << dest);
         if (is_piece) {
             if (!dest) {
                 caswq = false;
@@ -140,128 +140,128 @@ namespace Board {
         }
         ep_targ = 64;
 
-        pieces.white_pawns &= ~(1LL << dest);
-        pieces.white_knights &= ~(1LL << dest);
-        pieces.white_bishops &= ~(1LL << dest);
-        pieces.white_rooks &= ~(1LL << dest);
-        pieces.white_queens &= ~(1LL << dest);
-        pieces.black_pawns &= ~(1LL << dest);
-        pieces.black_knights &= ~(1LL << dest);
-        pieces.black_bishops &= ~(1LL << dest);
-        pieces.black_rooks &= ~(1LL << dest);
-        pieces.black_queens &= ~(1LL << dest);
+        pieces.white_pawns &= ~(1ULL << dest);
+        pieces.white_knights &= ~(1ULL << dest);
+        pieces.white_bishops &= ~(1ULL << dest);
+        pieces.white_rooks &= ~(1ULL << dest);
+        pieces.white_queens &= ~(1ULL << dest);
+        pieces.black_pawns &= ~(1ULL << dest);
+        pieces.black_knights &= ~(1ULL << dest);
+        pieces.black_bishops &= ~(1ULL << dest);
+        pieces.black_rooks &= ~(1ULL << dest);
+        pieces.black_queens &= ~(1ULL << dest);
         
-        if (pieces.white_pawns & (1LL << orig)) {
-            pieces.white_pawns &= ~(1LL << orig);
+        if (pieces.white_pawns & (1ULL << orig)) {
+            pieces.white_pawns &= ~(1ULL << orig);
             if (!is_piece && (dest - orig) & 0b111) {
-                pieces.black_pawns &= ~(1LL << (dest - 8));
+                pieces.black_pawns &= ~(1ULL << (dest - 8));
             }
             if (Helper::rank(dest) == 7) {
                 switch (prom) {
                     case 'N':
-                        pieces.white_knights |= (1LL << dest);
+                        pieces.white_knights |= (1ULL << dest);
                         break;
                     case 'B':
-                        pieces.white_bishops |= (1LL << dest);
+                        pieces.white_bishops |= (1ULL << dest);
                         break;
                     case 'R':
-                        pieces.white_rooks |= (1LL << dest);
+                        pieces.white_rooks |= (1ULL << dest);
                         break;
                     case 'Q':
-                        pieces.white_queens |= (1LL << dest);
+                        pieces.white_queens |= (1ULL << dest);
                         break;
                 }
             } else {
-                pieces.white_pawns |= (1LL << dest);
+                pieces.white_pawns |= (1ULL << dest);
             }
             if (dest - orig == 16) {
                 ep_targ = orig + 8;
             }
             hfmv = 0;
-        } else if (pieces.black_pawns & (1LL << orig)) {
-            pieces.black_pawns &= ~(1LL << orig);
+        } else if (pieces.black_pawns & (1ULL << orig)) {
+            pieces.black_pawns &= ~(1ULL << orig);
             if (!is_piece && (dest - orig) & 0b111) {
-                pieces.white_pawns &= ~(1LL << (dest + 8));
+                pieces.white_pawns &= ~(1ULL << (dest + 8));
             }
             if (!Helper::rank(dest)) {
                 switch (prom) {
                     case 'N':
-                        pieces.black_knights |= (1LL << dest);
+                        pieces.black_knights |= (1ULL << dest);
                         break;
                     case 'B':
-                        pieces.black_bishops |= (1LL << dest);
+                        pieces.black_bishops |= (1ULL << dest);
                         break;
                     case 'R':
-                        pieces.black_rooks |= (1LL << dest);
+                        pieces.black_rooks |= (1ULL << dest);
                         break;
                     case 'Q':
-                        pieces.black_queens |= (1LL << dest);
+                        pieces.black_queens |= (1ULL << dest);
                         break;
                 }
             } else {
-                pieces.black_pawns |= (1LL << dest);
+                pieces.black_pawns |= (1ULL << dest);
             }
             if (orig - dest == 16) {
                 ep_targ = dest + 8;
             }
             hfmv = 0;
-        } else if (pieces.white_knights & (1LL << orig)) {
-            pieces.white_knights &= ~(1LL << orig);
-            pieces.white_knights |= (1LL << dest);
-        } else if (pieces.black_knights & (1LL << orig)) {
-            pieces.black_knights &= ~(1LL << orig);
-            pieces.black_knights |= (1LL << dest);
-        } else if (pieces.white_bishops & (1LL << orig)) {
-            pieces.white_bishops &= ~(1LL << orig);
-            pieces.white_bishops |= (1LL << dest);
-        } else if (pieces.black_bishops & (1LL << orig)) {
-            pieces.black_bishops &= ~(1LL << orig);
-            pieces.black_bishops |= (1LL << dest);
-        } else if (pieces.white_rooks & (1LL << orig)) {
-            pieces.white_rooks &= ~(1LL << orig);
-            pieces.white_rooks |= (1LL << dest);
+        } else if (pieces.white_knights & (1ULL << orig)) {
+            pieces.white_knights &= ~(1ULL << orig);
+            pieces.white_knights |= (1ULL << dest);
+        } else if (pieces.black_knights & (1ULL << orig)) {
+            pieces.black_knights &= ~(1ULL << orig);
+            pieces.black_knights |= (1ULL << dest);
+        } else if (pieces.white_bishops & (1ULL << orig)) {
+            pieces.white_bishops &= ~(1ULL << orig);
+            pieces.white_bishops |= (1ULL << dest);
+        } else if (pieces.black_bishops & (1ULL << orig)) {
+            pieces.black_bishops &= ~(1ULL << orig);
+            pieces.black_bishops |= (1ULL << dest);
+        } else if (pieces.white_rooks & (1ULL << orig)) {
+            pieces.white_rooks &= ~(1ULL << orig);
+            pieces.white_rooks |= (1ULL << dest);
             if (!orig) {
                 caswq = false;
             } else if (orig == 7) {
                 caswk = false;
             }
-        } else if (pieces.black_rooks & (1LL << orig)) {
-            pieces.black_rooks &= ~(1LL << orig);
-            pieces.black_rooks |= (1LL << dest);
+        } else if (pieces.black_rooks & (1ULL << orig)) {
+            pieces.black_rooks &= ~(1ULL << orig);
+            pieces.black_rooks |= (1ULL << dest);
             if (orig == 56) {
                 casbq = false;
             } else if (orig == 63) {
                 casbk = false;
             }
-        } else if (pieces.white_queens & (1LL << orig)) {
-            pieces.white_queens &= ~(1LL << orig);
-            pieces.white_queens |= (1LL << dest);
-        } else if (pieces.black_queens & (1LL << orig)) {
-            pieces.black_queens &= ~(1LL << orig);
-            pieces.black_queens |= (1LL << dest);
+        } else if (pieces.white_queens & (1ULL << orig)) {
+            pieces.white_queens &= ~(1ULL << orig);
+            pieces.white_queens |= (1ULL << dest);
+        } else if (pieces.black_queens & (1ULL << orig)) {
+            pieces.black_queens &= ~(1ULL << orig);
+            pieces.black_queens |= (1ULL << dest);
         } else if (orig == pieces.wking_pos) {
             pieces.wking_pos = dest;
             if (orig - dest == 2) {
-                pieces.white_rooks &= ~1LL; // 2^0
-                pieces.white_rooks |= 8LL; // 2^3
+                pieces.white_rooks &= ~1ULL; // 2^0
+                pieces.white_rooks |= 8ULL; // 2^3
                 caswk = false;
                 caswq = false;
             } else if (dest - orig == 2) {
-                pieces.white_rooks &= ~128LL; // 2^7
-                pieces.white_rooks |= 32LL; // 2^5
+                pieces.white_rooks &= ~128ULL; // 2^7
+                pieces.white_rooks |= 32ULL; // 2^5
                 caswk = false;
                 caswq = false;
             }
         } else if (orig == pieces.bking_pos) {
             pieces.bking_pos = dest;
             if (orig - dest == 2) {
-                pieces.black_rooks &= ~72057594037927936LL; // 2^56
-                pieces.black_rooks |= 576460752303423488LL; // 2^59
+                pieces.black_rooks &= ~72057594037927936ULL; // 2^56
+                pieces.black_rooks |= 576460752303423488ULL; // 2^59
                 casbk = false;
                 casbq = false;
             } else if (dest - orig == 2) {
-                pieces.black_rooks &= ~9223372036854775808LL; // 2^63
-                pieces.black_rooks |= 2305843009213693952LL; // 2^61
+                pieces.black_rooks &= ~9223372036854775808ULL; // 2^63
+                pieces.black_rooks |= 2305843009213693952ULL; // 2^61
                 casbk = false;
                 casbq = false;
             }

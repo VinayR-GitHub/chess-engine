@@ -16,10 +16,10 @@ namespace Helper {
     }
 
     int pos(int file, int rank) {
-        return rank << 3 + file;
+        return (rank << 3) + file;
     }
     int pos(std::string coord) {
-        return (coord [1] - 49) << 3 + coord [0] - 97;
+        return ((coord [1] - 49) << 3) + coord [0] - 97;
     }
     
     std::string coord(int file, int rank) {
@@ -30,8 +30,8 @@ namespace Helper {
     }
     std::string coord(int pos) {
         std::string res;
-        res += (pos & 0b111 + 97);
-        res += (pos >> 3 + 49);
+        res += ((pos & 0b111) + 97);
+        res += ((pos >> 3) + 49);
         return res;
     }
 

@@ -2,16 +2,16 @@
 
 namespace FEN {
     Board::BoardState import_fen(std::string fen1, std::string fen2, std::string fen3, std::string fen4, std::string fen5, std::string fen6) {
-        unsigned long long wp = 0LL;
-        unsigned long long bp = 0LL;
-        unsigned long long wk = 0LL;
-        unsigned long long bk = 0LL;
-        unsigned long long wb = 0LL;
-        unsigned long long bb = 0LL;
-        unsigned long long wr = 0LL;
-        unsigned long long br = 0LL;
-        unsigned long long wq = 0LL;
-        unsigned long long bq = 0LL;
+        unsigned long long wp = 0ULL;
+        unsigned long long bp = 0ULL;
+        unsigned long long wk = 0ULL;
+        unsigned long long bk = 0ULL;
+        unsigned long long wb = 0ULL;
+        unsigned long long bb = 0ULL;
+        unsigned long long wr = 0ULL;
+        unsigned long long br = 0ULL;
+        unsigned long long wq = 0ULL;
+        unsigned long long bq = 0ULL;
         int wking = 0;
         int bking = 0;
         int i = 0, j = 7;
@@ -46,37 +46,37 @@ namespace FEN {
                 case '8':
                     break;
                 case 'P':
-                    wp |= (1LL << pos);
+                    wp |= (1ULL << pos);
                     break;
                 case 'N':
-                    wk |= (1LL << pos);
+                    wk |= (1ULL << pos);
                     break;
                 case 'B':
-                    wb |= (1LL << pos);
+                    wb |= (1ULL << pos);
                     break;
                 case 'R':
-                    wr |= (1LL << pos);
+                    wr |= (1ULL << pos);
                     break;
                 case 'Q':
-                    wq |= (1LL << pos);
+                    wq |= (1ULL << pos);
                     break;
                 case 'K':
                     wking = pos;
                     break;
                 case 'p':
-                    bp |= (1LL << pos);
+                    bp |= (1ULL << pos);
                     break;
                 case 'n':
-                    bk |= (1LL << pos);
+                    bk |= (1ULL << pos);
                     break;
                 case 'b':
-                    bb |= (1LL << pos);
+                    bb |= (1ULL << pos);
                     break;
                 case 'r':
-                    br |= (1LL << pos);
+                    br |= (1ULL << pos);
                     break;
                 case 'q':
-                    bq |= (1LL << pos);
+                    bq |= (1ULL << pos);
                     break;
                 case 'k':
                     bking = pos;
@@ -122,6 +122,8 @@ namespace FEN {
             fen.erase(0, iter);
         }
         fenstr [5] = fen;
-        import_fen(fenstr [0], fenstr [1], fenstr [2], fenstr [3], fenstr [4], fenstr [5]);
+        Board::BoardState bs = import_fen(fenstr [0], fenstr [1], fenstr [2], fenstr [3], fenstr [4], fenstr [5]);
+
+        return bs;
     }
 }
