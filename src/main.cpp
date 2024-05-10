@@ -125,6 +125,7 @@ int main(int argc, char* argv[]) {
                 destination = Helper::pos(input);
                 std::cin >> input;
                 promotion = input [0];
+                cur_state.update_state(origin, destination, promotion);
                 std::cout << "updateok\n";
                 while (true) {
                     std::cin >> input;

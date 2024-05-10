@@ -14,7 +14,8 @@ namespace FEN {
         unsigned long long bq = 0ULL;
         int wking = 0;
         int bking = 0;
-        int i = 0, j = 7;
+        int i = 0;
+        int j = 7;
         for (char& c : fen1) {
             int pos = Helper::pos(i, j);
             switch (c) {
@@ -44,42 +45,55 @@ namespace FEN {
                     i += 7;
                     break;
                 case '8':
+                    i += 8;
                     break;
                 case 'P':
                     wp |= (1ULL << pos);
+                    ++i;
                     break;
                 case 'N':
                     wk |= (1ULL << pos);
+                    ++i;
                     break;
                 case 'B':
                     wb |= (1ULL << pos);
+                    ++i;
                     break;
                 case 'R':
                     wr |= (1ULL << pos);
+                    ++i;
                     break;
                 case 'Q':
                     wq |= (1ULL << pos);
+                    ++i;
                     break;
                 case 'K':
                     wking = pos;
+                    ++i;
                     break;
                 case 'p':
                     bp |= (1ULL << pos);
+                    ++i;
                     break;
                 case 'n':
                     bk |= (1ULL << pos);
+                    ++i;
                     break;
                 case 'b':
                     bb |= (1ULL << pos);
+                    ++i;
                     break;
                 case 'r':
                     br |= (1ULL << pos);
+                    ++i;
                     break;
                 case 'q':
                     bq |= (1ULL << pos);
+                    ++i;
                     break;
                 case 'k':
                     bking = pos;
+                    ++i;
                     break;
             }
         }
@@ -119,7 +133,7 @@ namespace FEN {
             auto iter = fen.find(" ");
             std::string subfen = fen.substr(0, iter);
             fenstr [i] = subfen;
-            fen.erase(0, iter);
+            fen.erase(0, iter + 1);
         }
         fenstr [5] = fen;
         Board::BoardState bs = import_fen(fenstr [0], fenstr [1], fenstr [2], fenstr [3], fenstr [4], fenstr [5]);
