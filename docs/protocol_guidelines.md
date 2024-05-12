@@ -14,6 +14,8 @@ Hence, a separate protocol is to be used prior to an eventual integration with U
 `update ORI DST PROM`: informs the engine a move has been made from `ORI` to `DST`, with optional (`N`) `PROM` field for promotions.
 `ponder`: gives permission to start thinking.
 `isover`: asks if the game has concluded.
+`whateval`: asks for the engine's evaluation.
+`whatevalmm DEPTH`: asks for the engine's evaluation with a depth `DEPTH` minimax search.
 `hold`: sends request to ignore further inputs until specified.
 `open`: sends request to stop the hold.
 `quit`: sends request to quit process.
@@ -29,6 +31,8 @@ Hence, a separate protocol is to be used prior to an eventual integration with U
 `bestmove ORI DST PROM`: submits a move from `ORI` to `DST` with optional (`N`) `PROM` field for promotions.
 `overyes RES TYPE`: confirms the game has reached result `RES` as a result of `TYPE` (`CHECKMATE`, `STALEMATE`, `INSUFF_MATERIAL`, `MOV_75`).
 `overno`: confirms the game is ongoing.
+`eval EVAL`: confirms the current evaluation is the integer `EVAL`.
+`evalmm EVAL`: confirms the evaluation with minimax search is the integer `EVAL`.
 `holdok`: confirming the process is on hold.
 `openok`: confirming the process has left hold.
 `quitok`: confirming the process is ready to quit.

@@ -191,14 +191,14 @@ namespace Move {
                 int rank = Helper::rank(pos);
                 // Pawns
                 if (bs.pieces.white_pawns & (1ULL << pos)) {
-                    if (!(piece_locs & (1ULL << (pos + 8)))) {
+                    if (!((piece_locs | enemies) & (1ULL << (pos + 8)))) {
                         pseudo_legal_moves.push_back(std::pair(pos, pos + 8));
                         if (rank == 6) {
                             pseudo_legal_moves.push_back(std::pair(pos, pos + 72));
                             pseudo_legal_moves.push_back(std::pair(pos, pos + 136));
                             pseudo_legal_moves.push_back(std::pair(pos, pos + 200));
                         }
-                        if (!(piece_locs & (1ULL << (pos + 16))) && rank == 1) {
+                        if (!((piece_locs | enemies) & (1ULL << (pos + 16))) && rank == 1) {
                             pseudo_legal_moves.push_back(std::pair(pos, pos + 16));
                         }
                     }
@@ -415,14 +415,14 @@ namespace Move {
                 int rank = Helper::rank(pos);
                 // Pawns
                 if (bs.pieces.black_pawns & (1ULL << pos)) {
-                    if (!(piece_locs & (1ULL << (pos - 8)))) {
+                    if (!((piece_locs | enemies) & (1ULL << (pos - 8)))) {
                         pseudo_legal_moves.push_back(std::pair(pos, pos - 8));
                         if (rank == 1) {
                             pseudo_legal_moves.push_back(std::pair(pos, pos + 56));
                             pseudo_legal_moves.push_back(std::pair(pos, pos + 120));
                             pseudo_legal_moves.push_back(std::pair(pos, pos + 184));
                         }
-                        if (!(piece_locs & (1ULL << (pos - 16))) && rank == 6) {
+                        if (!((piece_locs | enemies) & (1ULL << (pos - 16))) && rank == 6) {
                             pseudo_legal_moves.push_back(std::pair(pos, pos - 16));
                         }
                     }

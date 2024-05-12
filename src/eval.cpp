@@ -165,8 +165,10 @@ namespace Eval {
         return mp;
     }
     int activ_millipawn(Board::BoardState bs) {
-        int mp = Move::generate_moves(bs).size();
-        mp *= (bs.turn) ? 200 : -200;
+        int mp_turn = Move::generate_moves(bs).size();
+        bs.turn = !bs.turn;
+        int mp_oppo = Move::generate_moves(bs).size();
+        int mp = ((bs.turn) ? -75 : 75) * (mp_turn - mp_oppo);
         return mp;
     }
     int total_millipawn(Board::BoardState bs) {
