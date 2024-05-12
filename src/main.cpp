@@ -7,6 +7,7 @@
 #include <iostream>
 #include <array>
 #include <stdlib.h>
+#include <climits>
 
 int main(int argc, char* argv[]) {
     std::string input;
@@ -127,8 +128,10 @@ int main(int argc, char* argv[]) {
                             } else {
                                 std::cout << "overyes D " << conc_data.second << '\n';
                             }
+                            break;
                         case 1:
                             std::cout << "overyes W CHECKMATE\n";
+                            break;
                         case -1:
                             std::cout << "overyes B CHECKMATE\n";
                     }
@@ -147,7 +150,7 @@ int main(int argc, char* argv[]) {
                 } else if (input == "whatevalmm") {
                     int depth;
                     std::cin >> depth;
-                    int eval = Search::Minimax::find_optimal_evaluation(cur_state, depth);
+                    int eval = Search::Minimax::find_optimal_evaluation(cur_state, depth, INT_MIN, INT_MAX);
                     switch (eval) {
                         case INT_MAX:
                             std::cout << "evalmm whitewin\n";
@@ -160,7 +163,7 @@ int main(int argc, char* argv[]) {
                     }
                 } else if (input == "ponder") {
                     std::cout << "ponderstart\n";
-                    std::pair<int, int> optimal_move = Search::Minimax::pick_best_move(cur_state, 4 /* TENTATIVE */);
+                    std::pair<int, int> optimal_move = Search::Minimax::pick_best_move(cur_state, 4 /* TENTATIVE */, INT_MIN, INT_MAX);
                     std::cout << "bestmove " << Helper::coord(optimal_move.first) << ' ' << Helper::coord(optimal_move.second & 0b111111) << ' ' << Helper::promotion_piece(optimal_move.second) << '\n';
                     cur_state.update_state(optimal_move.first, optimal_move.second & 0b111111, Helper::promotion_piece(optimal_move.second));
                     updated = false;
@@ -187,8 +190,10 @@ int main(int argc, char* argv[]) {
                             } else {
                                 std::cout << "overyes D " << conc_data.second << '\n';
                             }
+                            break;
                         case 1:
                             std::cout << "overyes W CHECKMATE\n";
+                            break;
                         case -1:
                             std::cout << "overyes B CHECKMATE\n";
                     }
@@ -207,7 +212,7 @@ int main(int argc, char* argv[]) {
                 } else if (input == "whatevalmm") {
                     int depth;
                     std::cin >> depth;
-                    int eval = Search::Minimax::find_optimal_evaluation(cur_state, depth);
+                    int eval = Search::Minimax::find_optimal_evaluation(cur_state, depth, INT_MIN, INT_MAX);
                     switch (eval) {
                         case INT_MAX:
                             std::cout << "evalmm whitewin\n";

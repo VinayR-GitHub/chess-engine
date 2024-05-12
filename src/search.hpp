@@ -10,8 +10,8 @@
 
 namespace Search {
     namespace Minimax {
-        int find_optimal_evaluation(Board::BoardState bs, int depth);
-        std::pair<int, int> pick_best_move(Board::BoardState bs, int depth);
+        int find_optimal_evaluation(Board::BoardState bs, int depth, int alpha, int beta);
+        std::pair<int, int> pick_best_move(Board::BoardState bs, int depth, int alpha, int beta);
     } // namespace Minimax
 } // namespace Search
 

@@ -524,7 +524,7 @@ namespace Move {
                 }
 
                 // Diagonal Sliders
-                if ((bs.pieces.white_bishops | bs.pieces.white_queens) & (1ULL << pos)) {
+                if ((bs.pieces.black_bishops | bs.pieces.black_queens) & (1ULL << pos)) {
                     unsigned long long diagb_mask = bs.pieces.black_pawns | bs.pieces.black_knights | bs.pieces.black_bishops | bs.pieces.black_rooks | bs.pieces.black_queens | (1ULL << bs.pieces.bking_pos);
                     unsigned long long diaga_mask = bs.pieces.white_pawns | bs.pieces.white_knights | bs.pieces.white_bishops | bs.pieces.white_rooks | bs.pieces.white_queens;
                     for (int i = 0; i < std::min(rank, file); ++i) {
