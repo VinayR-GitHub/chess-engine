@@ -83,8 +83,8 @@ int main(int argc, char* argv[]) {
                 std::cin >> input;
                 col = input == "W";
                 std::cout << "assignok\n";
-                break;
                 ++stage;
+                break;
             }
         }
         updated = col == cur_state.turn;
@@ -162,8 +162,15 @@ int main(int argc, char* argv[]) {
                             std::cout << "evalmm " << eval << '\n';
                     }
                 } else if (input == "ponder") {
+                    std::cin >> input;
+                    int depth;
+                    try {
+                        depth = std::stoi(input);
+                    } catch(const std::exception& e) {
+                        depth = 4;
+                    }
                     std::cout << "ponderstart\n";
-                    std::pair<int, int> optimal_move = Search::Minimax::pick_best_move(cur_state, 4 /* TENTATIVE */, INT_MIN, INT_MAX);
+                    std::pair<int, int> optimal_move = Search::Minimax::pick_best_move(cur_state, depth, INT_MIN, INT_MAX);
                     std::cout << "bestmove " << Helper::coord(optimal_move.first) << ' ' << Helper::coord(optimal_move.second & 0b111111) << ' ' << Helper::promotion_piece(optimal_move.second) << '\n';
                     cur_state.update_state(optimal_move.first, optimal_move.second & 0b111111, Helper::promotion_piece(optimal_move.second));
                     updated = false;

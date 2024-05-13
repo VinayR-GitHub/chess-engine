@@ -12,7 +12,7 @@ Hence, a separate protocol is to be used prior to an eventual integration with U
 `assign COL`: tells the engine its colour will be `COL` (`W` or `B`).
 `startpos`: tells the engine to start the game.
 `update ORI DST PROM`: informs the engine a move has been made from `ORI` to `DST`, with optional (`N`) `PROM` field for promotions.
-`ponder`: gives permission to start thinking.
+`ponder DEPTH`: gives permission to start thinking at depth `DEPTH`.
 `isover`: asks if the game has concluded.
 `whateval`: asks for the engine's evaluation.
 `whatevalmm DEPTH`: asks for the engine's evaluation with a depth `DEPTH` minimax search.
