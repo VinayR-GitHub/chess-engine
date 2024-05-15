@@ -1,0 +1,6 @@
+# How to Contribute
+
+Firstly, welcome to the `chess-engine` repository! While contribution is encouraged, it is essential that contributions are monitored prior to merging.
+
+If you wish to contribute, please submit a PR with clear details of your changes on their effect on the codebase. *Do not* commit to the `main` branch.
+If you have any changes or proposed ideas, raise an issue. Questions about code can be raised in Discussions. Do not raise issues unless you are experiencing a legitimate issue; questions and queries should be asked in Discussions.
