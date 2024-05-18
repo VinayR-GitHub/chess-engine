@@ -19,9 +19,14 @@ namespace Search {
                 case -1:
                     return INT_MIN;
             }
+            std::vector<std::pair<int, int>> moves = Move::generate_moves(bs);
+            auto compare = [bs](std::pair<int, int> movea, std::pair<int, int> moveb) {
+                return Heuristic::Ordering::better_move(movea, moveb, bs);
+            };
+            std::sort(moves.begin(), moves.end(), compare); 
             if (bs.turn) {
                 int cur = INT_MIN;
-                for (auto& move : Move::generate_moves(bs)) {
+                for (auto& move : moves) {
                     Board::BoardState new_state = bs;
                     new_state.update_state(move.first, move.second & 0b111111, Helper::promotion_piece(move.second));
                     int new_eval = find_optimal_evaluation(new_state, depth - 1, alpha, beta);
@@ -34,7 +39,7 @@ namespace Search {
                 return cur;
             } else {
                 int cur = INT_MAX;
-                for (auto& move : Move::generate_moves(bs)) {
+                for (auto& move : moves) {
                     Board::BoardState new_state = bs;
                     new_state.update_state(move.first, move.second & 0b111111, Helper::promotion_piece(move.second));
                     int new_eval = find_optimal_evaluation(new_state, depth - 1, alpha, beta);
@@ -54,6 +59,10 @@ namespace Search {
              */
 
             std::vector<std::pair<int, int>> moves = Move::generate_moves(bs);
+            auto compare = [bs](std::pair<int, int> movea, std::pair<int, int> moveb) {
+                return Heuristic::Ordering::better_move(movea, moveb, bs);
+            };
+            std::sort(moves.begin(), moves.end(), compare);
             std::pair<int, int> optimal_move = *moves.begin();
             if (bs.turn) {
                 int cur = INT_MIN;

@@ -5,8 +5,10 @@
 #include "movegen.hpp"
 #include "gameend.hpp"
 #include "eval.hpp"
+#include "heuristic.hpp"
 #include <vector>
 #include <climits>
+#include <algorithm>
 
 namespace Search {
     namespace Minimax {
