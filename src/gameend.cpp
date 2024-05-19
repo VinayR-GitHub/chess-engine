@@ -1,7 +1,7 @@
 #include "gameend.hpp"
 
 namespace Conclusion {
-    std::pair<int, std::string> is_over(Board::BoardState bs) {
+    std::pair<int, std::string> is_over(const Board::BoardState &bs) {
         /** OUTPUT:
          * First output value is the score (+1, 0, -1).
          * Second output value is the type (CHECKMATE, STALEMATE, INSUFF_MATERIAL, MOV_75, ONGOING).
@@ -29,8 +29,8 @@ namespace Conclusion {
                 }
             }
         }
-        int move_num = Move::generate_moves(bs).size();
-        if (!move_num) {
+
+        if (Move::generate_moves(bs).empty()) {
             if (Move::Check::is_check(bs)) {
                 return std::pair((bs.turn) ? -1 : 1, "CHECKMATE");
             } else {

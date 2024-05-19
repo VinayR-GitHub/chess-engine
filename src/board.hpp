@@ -38,7 +38,7 @@ namespace Board {
         int flmv;
 
         BoardState();
-        BoardState(Bitboard ps, bool t, int et, bool cwk, bool cwq, bool cbk, bool cbq, int half, int full);
+        BoardState(const Bitboard &ps, bool t, int et, bool cwk, bool cwq, bool cbk, bool cbq, int half, int full);
         
         void update_state(int orig, int dest, char prom);
     };

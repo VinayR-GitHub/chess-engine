@@ -6,7 +6,7 @@
 #include "search.hpp"
 #include <iostream>
 #include <array>
-#include <stdlib.h>
+#include <cstdlib>
 #include <climits>
 
 int main(int argc, char* argv[]) {
@@ -64,6 +64,7 @@ int main(int argc, char* argv[]) {
                 cur_state = FEN::import_fen(fenstr [0], fenstr [1], fenstr [2], fenstr [3], fenstr [4], fenstr [5]);
                 std::cout << "boardok\n";
                 ++stage;
+                delete(fenstr);
                 break;
             }
         }
@@ -120,24 +121,23 @@ int main(int argc, char* argv[]) {
                     goto HOLD;
                 }
                 if (input == "is_over") {
-                    std::pair<int, std::string> conc_data = Conclusion::is_over(cur_state);
-                    switch (conc_data.first) {
-                        case 0:
-                            if (conc_data.second == "ONGOING") {
-                                std::cout << "overno\n";
-                            } else {
-                                std::cout << "overyes D " << conc_data.second << '\n';
-                            }
-                            break;
+                    switch (auto [first, second] = Conclusion::is_over(cur_state); first) {
                         case 1:
                             std::cout << "overyes W CHECKMATE\n";
                             break;
                         case -1:
                             std::cout << "overyes B CHECKMATE\n";
+                            break;
+                        default: // case 0
+                            if (second == "ONGOING") {
+                                std::cout << "overno\n";
+                            } else {
+                                std::cout << "overyes D " << second << '\n';
+                            }
+                            break;
                     }
                 } else if (input == "whateval") {
-                    int eval = Eval::total_millipawn(cur_state);
-                    switch (eval) {
+                    switch (int eval = Eval::total_millipawn(cur_state)) {
                         case INT_MAX:
                             std::cout << "overyes W CHECKMATE\n";
                             break;
@@ -146,12 +146,12 @@ int main(int argc, char* argv[]) {
                             break;
                         default:
                             std::cout << "eval " << eval << '\n';
+                            break;
                     }
                 } else if (input == "whatevalmm") {
                     int depth;
                     std::cin >> depth;
-                    int eval = Search::Minimax::find_optimal_evaluation(cur_state, depth, INT_MIN, INT_MAX);
-                    switch (eval) {
+                    switch (int eval = Search::Minimax::find_optimal_evaluation(cur_state, depth, INT_MIN, INT_MAX)) {
                         case INT_MAX:
                             std::cout << "evalmm whitewin\n";
                             break;
@@ -160,6 +160,7 @@ int main(int argc, char* argv[]) {
                             break;
                         default:
                             std::cout << "evalmm " << eval << '\n';
+                            break;
                     }
                 } else if (input == "ponder") {
                     std::cin >> input;
@@ -170,9 +171,9 @@ int main(int argc, char* argv[]) {
                         depth = 4;
                     }
                     std::cout << "ponderstart\n";
-                    std::pair<int, int> optimal_move = Search::Minimax::pick_best_move(cur_state, depth, INT_MIN, INT_MAX);
-                    std::cout << "bestmove " << Helper::coord(optimal_move.first) << ' ' << Helper::coord(optimal_move.second & 0b111111) << ' ' << Helper::promotion_piece(optimal_move.second) << '\n';
-                    cur_state.update_state(optimal_move.first, optimal_move.second & 0b111111, Helper::promotion_piece(optimal_move.second));
+                    auto [first, second] = Search::Minimax::pick_best_move(cur_state, depth, INT_MIN, INT_MAX);
+                    std::cout << "bestmove " << Helper::coord(first) << ' ' << Helper::coord(second & 0b111111) << ' ' << Helper::promotion_piece(second) << '\n';
+                    cur_state.update_state(first, second & 0b111111, Helper::promotion_piece(second));
                     updated = false;
                     goto OPEN;
                 }
@@ -189,24 +190,23 @@ int main(int argc, char* argv[]) {
                     goto HOLD;
                 }
                 if (input == "is_over") {
-                    std::pair<int, std::string> conc_data = Conclusion::is_over(cur_state);
-                    switch (conc_data.first) {
-                        case 0:
-                            if (conc_data.second == "ONGOING") {
-                                std::cout << "overno\n";
-                            } else {
-                                std::cout << "overyes D " << conc_data.second << '\n';
-                            }
-                            break;
+                    switch (auto [first, second] = Conclusion::is_over(cur_state); first) {
                         case 1:
                             std::cout << "overyes W CHECKMATE\n";
                             break;
                         case -1:
                             std::cout << "overyes B CHECKMATE\n";
+                            break;
+                        default: // case 0
+                            if (second == "ONGOING") {
+                                std::cout << "overno\n";
+                            } else {
+                                std::cout << "overyes D " << second << '\n';
+                            }
+                            break;
                     }
                 } else if (input == "whateval") {
-                    int eval = Eval::total_millipawn(cur_state);
-                    switch (eval) {
+                    switch (int eval = Eval::total_millipawn(cur_state)) {
                         case INT_MAX:
                             std::cout << "overyes W CHECKMATE\n";
                             break;
@@ -215,12 +215,12 @@ int main(int argc, char* argv[]) {
                             break;
                         default:
                             std::cout << "eval " << eval << '\n';
+                            break;
                     }
                 } else if (input == "whatevalmm") {
                     int depth;
                     std::cin >> depth;
-                    int eval = Search::Minimax::find_optimal_evaluation(cur_state, depth, INT_MIN, INT_MAX);
-                    switch (eval) {
+                    switch (int eval = Search::Minimax::find_optimal_evaluation(cur_state, depth, INT_MIN, INT_MAX)) {
                         case INT_MAX:
                             std::cout << "evalmm whitewin\n";
                             break;
@@ -229,6 +229,7 @@ int main(int argc, char* argv[]) {
                             break;
                         default:
                             std::cout << "evalmm " << eval << '\n';
+                            break;
                     }
                 } else if (input == "update") {
                     int origin;
@@ -264,7 +265,7 @@ int main(int argc, char* argv[]) {
                         goto COLINIT;
                     case 2:
                         goto BEGINGAME;
-                    case 3:
+                    default: // case 3
                         goto OPEN;
                 }
             }

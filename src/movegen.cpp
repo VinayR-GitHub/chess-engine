@@ -2,7 +2,7 @@
 
 namespace Move {
     namespace Check {
-        bool is_check(Board::BoardState bs) {
+        bool is_check(const Board::BoardState &bs) {
             int king_pos;
             int file;
             int rank;
@@ -192,22 +192,22 @@ namespace Move {
                 // Pawns
                 if (bs.pieces.white_pawns & (1ULL << pos)) {
                     if (!((piece_locs | enemies) & (1ULL << (pos + 8)))) {
-                        pseudo_legal_moves.push_back(std::pair(pos, pos + 8));
+                        pseudo_legal_moves.emplace_back(pos, pos + 8);
                         if (rank == 6) {
-                            pseudo_legal_moves.push_back(std::pair(pos, pos + 72));
-                            pseudo_legal_moves.push_back(std::pair(pos, pos + 136));
-                            pseudo_legal_moves.push_back(std::pair(pos, pos + 200));
+                            pseudo_legal_moves.emplace_back(pos, pos + 72);
+                            pseudo_legal_moves.emplace_back(pos, pos + 136);
+                            pseudo_legal_moves.emplace_back(pos, pos + 200);
                         }
                         if (!((piece_locs | enemies) & (1ULL << (pos + 16))) && rank == 1) {
-                            pseudo_legal_moves.push_back(std::pair(pos, pos + 16));
+                            pseudo_legal_moves.emplace_back(pos, pos + 16);
                         }
                     }
                     // Captures
                     if (enemies & (1ULL << (pos + 7)) && file) {
-                        pseudo_legal_moves.push_back(std::pair(pos, pos + 7));
+                        pseudo_legal_moves.emplace_back(pos, pos + 7);
                     }
                     if (enemies & (1ULL << (pos + 9)) && file != 7) {
-                        pseudo_legal_moves.push_back(std::pair(pos, pos + 9));
+                        pseudo_legal_moves.emplace_back(pos, pos + 9);
                     }
                     continue;
                 }
@@ -216,42 +216,42 @@ namespace Move {
                 if (bs.pieces.white_knights & (1ULL << pos)) {
                     if (rank < 7 && file < 6) {
                         if (!(piece_locs & (1ULL << (pos + 10)))) {
-                            pseudo_legal_moves.push_back(std::pair(pos, pos + 10));
+                            pseudo_legal_moves.emplace_back(pos, pos + 10);
                         }
                     }
                     if (rank < 6 && file < 7) {
                         if (!(piece_locs & (1ULL << (pos + 17)))) {
-                            pseudo_legal_moves.push_back(std::pair(pos, pos + 17));
+                            pseudo_legal_moves.emplace_back(pos, pos + 17);
                         }
                     }
                     if (rank < 6 && file) {
                         if (!(piece_locs & (1ULL << (pos + 15)))) {
-                            pseudo_legal_moves.push_back(std::pair(pos, pos + 15));
+                            pseudo_legal_moves.emplace_back(pos, pos + 15);
                         }
                     }
                     if (rank < 7 && file > 1) {
                         if (!(piece_locs & (1ULL << (pos + 6)))) {
-                            pseudo_legal_moves.push_back(std::pair(pos, pos + 6));
+                            pseudo_legal_moves.emplace_back(pos, pos + 6);
                         }
                     }
                     if (rank && file > 1) {
                         if (!(piece_locs & (1ULL << (pos - 10)))) {
-                            pseudo_legal_moves.push_back(std::pair(pos, pos - 10));
+                            pseudo_legal_moves.emplace_back(pos, pos - 10);
                         }
                     }
                     if (rank > 1 && file) {
                         if (!(piece_locs & (1ULL << (pos - 17)))) {
-                            pseudo_legal_moves.push_back(std::pair(pos, pos - 17));
+                            pseudo_legal_moves.emplace_back(pos, pos - 17);
                         }
                     }
                     if (rank > 1 && file < 7) {
                         if (!(piece_locs & (1ULL << (pos - 15)))) {
-                            pseudo_legal_moves.push_back(std::pair(pos, pos - 15));
+                            pseudo_legal_moves.emplace_back(pos, pos - 15);
                         }
                     }
                     if (rank && file < 6) {
                         if (!(piece_locs & (1ULL << (pos - 6)))) {
-                            pseudo_legal_moves.push_back(std::pair(pos, pos - 6));
+                            pseudo_legal_moves.emplace_back(pos, pos - 6);
                         }
                     }
                     continue;
@@ -265,7 +265,7 @@ namespace Move {
                         if (orthb_mask & (1ULL << (pos - i - 1))) {
                             break;
                         }
-                        pseudo_legal_moves.push_back(std::pair(pos, pos - i - 1));
+                        pseudo_legal_moves.emplace_back(pos, pos - i - 1);
                         if (ortha_mask & (1ULL << (pos - i - 1))) {
                             break;
                         }
@@ -274,7 +274,7 @@ namespace Move {
                         if (orthb_mask & (1ULL << (pos + i + 1))) {
                             break;
                         }
-                        pseudo_legal_moves.push_back(std::pair(pos, pos + i + 1));
+                        pseudo_legal_moves.emplace_back(pos, pos + i + 1);
                         if (ortha_mask & (1ULL << (pos + i + 1))) {
                             break;
                         }
@@ -283,7 +283,7 @@ namespace Move {
                         if (orthb_mask & (1ULL << (pos - 8 * j - 8))) {
                             break;
                         }
-                        pseudo_legal_moves.push_back(std::pair(pos, pos - 8 * j - 8));
+                        pseudo_legal_moves.emplace_back(pos, pos - 8 * j - 8);
                         if (ortha_mask & (1ULL << (pos - 8 * j - 8))) {
                             break;
                         }
@@ -292,7 +292,7 @@ namespace Move {
                         if (orthb_mask & (1ULL << (pos + 8 * j + 8))) {
                             break;
                         }
-                        pseudo_legal_moves.push_back(std::pair(pos, pos + 8 * j + 8));
+                        pseudo_legal_moves.emplace_back(pos, pos + 8 * j + 8);
                         if (ortha_mask & (1ULL << (pos + 8 * j + 8))) {
                             break;
                         }
@@ -307,7 +307,7 @@ namespace Move {
                         if (diagb_mask & (1ULL << (pos - 9 * i - 9))) {
                             break;
                         }
-                        pseudo_legal_moves.push_back(std::pair(pos, pos - 9 * i - 9));
+                        pseudo_legal_moves.emplace_back(pos, pos - 9 * i - 9);
                         if (diaga_mask & (1ULL << (pos - 9 * i - 9))) {
                             break;
                         }
@@ -316,7 +316,7 @@ namespace Move {
                         if (diagb_mask & (1ULL << (pos + 9 * i + 9))) {
                             break;
                         }
-                        pseudo_legal_moves.push_back(std::pair(pos, pos + 9 * i + 9));
+                        pseudo_legal_moves.emplace_back(pos, pos + 9 * i + 9);
                         if (diaga_mask & (1ULL << (pos + 9 * i + 9))) {
                             break;
                         }
@@ -325,7 +325,7 @@ namespace Move {
                         if (diagb_mask & (1ULL << (pos - 7 * i - 7))) {
                             break;
                         }
-                        pseudo_legal_moves.push_back(std::pair(pos, pos - 7 * i - 7));
+                        pseudo_legal_moves.emplace_back(pos, pos - 7 * i - 7);
                         if (diaga_mask & (1ULL << (pos - 7 * i - 7))) {
                             break;
                         }
@@ -334,7 +334,7 @@ namespace Move {
                         if (diagb_mask & (1ULL << (pos + 7 * i + 7))) {
                             break;
                         }
-                        pseudo_legal_moves.push_back(std::pair(pos, pos + 7 * i + 7));
+                        pseudo_legal_moves.emplace_back(pos, pos + 7 * i + 7);
                         if (diaga_mask & (1ULL << (pos + 7 * i + 7))) {
                             break;
                         }
@@ -348,41 +348,41 @@ namespace Move {
             int kwrank = Helper::rank(bs.pieces.wking_pos);
             if (kwfile) {
                 if (!(piece_locs & (1ULL << (bs.pieces.wking_pos - 1)))) {
-                    pseudo_legal_moves.push_back(std::pair(bs.pieces.wking_pos, bs.pieces.wking_pos - 1));
+                    pseudo_legal_moves.emplace_back(bs.pieces.wking_pos, bs.pieces.wking_pos - 1);
                 }
                 if (kwrank) {
                     if (!(piece_locs & (1ULL << (bs.pieces.wking_pos - 9)))) {
-                        pseudo_legal_moves.push_back(std::pair(bs.pieces.wking_pos, bs.pieces.wking_pos - 9));
+                        pseudo_legal_moves.emplace_back(bs.pieces.wking_pos, bs.pieces.wking_pos - 9);
                     }
                 }
             }
             if (kwrank) {
                 if (!(piece_locs & (1ULL << (bs.pieces.wking_pos - 8)))) {
-                    pseudo_legal_moves.push_back(std::pair(bs.pieces.wking_pos, bs.pieces.wking_pos - 8));
+                    pseudo_legal_moves.emplace_back(bs.pieces.wking_pos, bs.pieces.wking_pos - 8);
                 }
                 if (kwfile < 7) {
                     if (!(piece_locs & (1ULL << (bs.pieces.wking_pos - 7)))) {
-                        pseudo_legal_moves.push_back(std::pair(bs.pieces.wking_pos, bs.pieces.wking_pos - 7));
+                        pseudo_legal_moves.emplace_back(bs.pieces.wking_pos, bs.pieces.wking_pos - 7);
                     }
                 }
             }
             if (kwfile < 7) {
                 if (!(piece_locs & (1ULL << (bs.pieces.wking_pos + 1)))) {
-                    pseudo_legal_moves.push_back(std::pair(bs.pieces.wking_pos, bs.pieces.wking_pos + 1));
+                    pseudo_legal_moves.emplace_back(bs.pieces.wking_pos, bs.pieces.wking_pos + 1);
                 }
                 if (kwrank < 7) {
                     if (!(piece_locs & (1ULL << (bs.pieces.wking_pos + 9)))) {
-                        pseudo_legal_moves.push_back(std::pair(bs.pieces.wking_pos, bs.pieces.wking_pos + 9));
+                        pseudo_legal_moves.emplace_back(bs.pieces.wking_pos, bs.pieces.wking_pos + 9);
                     }
                 }
             }
             if (kwrank < 7) {
                 if (!(piece_locs & (1ULL << (bs.pieces.wking_pos + 8)))) {
-                    pseudo_legal_moves.push_back(std::pair(bs.pieces.wking_pos, bs.pieces.wking_pos + 8));
+                    pseudo_legal_moves.emplace_back(bs.pieces.wking_pos, bs.pieces.wking_pos + 8);
                 }
                 if (kwfile) {
                     if (!(piece_locs & (1ULL << (bs.pieces.wking_pos + 7)))) {
-                        pseudo_legal_moves.push_back(std::pair(bs.pieces.wking_pos, bs.pieces.wking_pos + 7));
+                        pseudo_legal_moves.emplace_back(bs.pieces.wking_pos, bs.pieces.wking_pos + 7);
                     }
                 }
             }
@@ -390,19 +390,19 @@ namespace Move {
             // Castling
             if (!Check::is_check(bs)) {
                 if (bs.caswk && !((piece_locs | enemies) & 96ULL)) {
-                    pseudo_legal_moves.push_back(std::pair(4, 6));
+                    pseudo_legal_moves.emplace_back(4, 6);
                 }
                 if (bs.caswq && !((piece_locs | enemies) & 12ULL)) {
-                    pseudo_legal_moves.push_back(std::pair(4, 2));
+                    pseudo_legal_moves.emplace_back(4, 2);
                 }
             }
 
             // En Passant
             if (bs.pieces.white_pawns & (1ULL << (bs.ep_targ - 7)) && bs.ep_targ != 47) {
-                pseudo_legal_moves.push_back(std::pair(bs.ep_targ - 7, bs.ep_targ));
+                pseudo_legal_moves.emplace_back(bs.ep_targ - 7, bs.ep_targ);
             }
             if (bs.pieces.white_pawns & (1ULL << (bs.ep_targ - 9)) && bs.ep_targ != 40) {
-                pseudo_legal_moves.push_back(std::pair(bs.ep_targ - 9, bs.ep_targ));
+                pseudo_legal_moves.emplace_back(bs.ep_targ - 9, bs.ep_targ);
             }
         } else {
             piece_locs = bs.pieces.black_pawns | bs.pieces.black_knights | bs.pieces.black_bishops | bs.pieces.black_rooks | bs.pieces.black_queens | (1ULL << bs.pieces.bking_pos);
@@ -416,22 +416,22 @@ namespace Move {
                 // Pawns
                 if (bs.pieces.black_pawns & (1ULL << pos)) {
                     if (!((piece_locs | enemies) & (1ULL << (pos - 8)))) {
-                        pseudo_legal_moves.push_back(std::pair(pos, pos - 8));
+                        pseudo_legal_moves.emplace_back(pos, pos - 8);
                         if (rank == 1) {
-                            pseudo_legal_moves.push_back(std::pair(pos, pos + 56));
-                            pseudo_legal_moves.push_back(std::pair(pos, pos + 120));
-                            pseudo_legal_moves.push_back(std::pair(pos, pos + 184));
+                            pseudo_legal_moves.emplace_back(pos, pos + 56);
+                            pseudo_legal_moves.emplace_back(pos, pos + 120);
+                            pseudo_legal_moves.emplace_back(pos, pos + 184);
                         }
                         if (!((piece_locs | enemies) & (1ULL << (pos - 16))) && rank == 6) {
-                            pseudo_legal_moves.push_back(std::pair(pos, pos - 16));
+                            pseudo_legal_moves.emplace_back(pos, pos - 16);
                         }
                     }
                     // Captures
                     if (enemies & (1ULL << (pos - 7)) && file != 7) {
-                        pseudo_legal_moves.push_back(std::pair(pos, pos - 7));
+                        pseudo_legal_moves.emplace_back(pos, pos - 7);
                     }
                     if (enemies & (1ULL << (pos - 9)) && file) {
-                        pseudo_legal_moves.push_back(std::pair(pos, pos - 9));
+                        pseudo_legal_moves.emplace_back(pos, pos - 9);
                     }
                     continue;
                 }
@@ -440,42 +440,42 @@ namespace Move {
                 if (bs.pieces.black_knights & (1ULL << pos)) {
                     if (rank < 7 && file < 6) {
                         if (!(piece_locs & (1ULL << (pos + 10)))) {
-                            pseudo_legal_moves.push_back(std::pair(pos, pos + 10));
+                            pseudo_legal_moves.emplace_back(pos, pos + 10);
                         }
                     }
                     if (rank < 6 && file < 7) {
                         if (!(piece_locs & (1ULL << (pos + 17)))) {
-                            pseudo_legal_moves.push_back(std::pair(pos, pos + 17));
+                            pseudo_legal_moves.emplace_back(pos, pos + 17);
                         }
                     }
                     if (rank < 6 && file) {
                         if (!(piece_locs & (1ULL << (pos + 15)))) {
-                            pseudo_legal_moves.push_back(std::pair(pos, pos + 15));
+                            pseudo_legal_moves.emplace_back(pos, pos + 15);
                         }
                     }
                     if (rank < 7 && file > 1) {
                         if (!(piece_locs & (1ULL << (pos + 6)))) {
-                            pseudo_legal_moves.push_back(std::pair(pos, pos + 6));
+                            pseudo_legal_moves.emplace_back(pos, pos + 6);
                         }
                     }
                     if (rank && file > 1) {
                         if (!(piece_locs & (1ULL << (pos - 10)))) {
-                            pseudo_legal_moves.push_back(std::pair(pos, pos - 10));
+                            pseudo_legal_moves.emplace_back(pos, pos - 10);
                         }
                     }
                     if (rank > 1 && file) {
                         if (!(piece_locs & (1ULL << (pos - 17)))) {
-                            pseudo_legal_moves.push_back(std::pair(pos, pos - 17));
+                            pseudo_legal_moves.emplace_back(pos, pos - 17);
                         }
                     }
                     if (rank > 1 && file < 7) {
                         if (!(piece_locs & (1ULL << (pos - 15)))) {
-                            pseudo_legal_moves.push_back(std::pair(pos, pos - 15));
+                            pseudo_legal_moves.emplace_back(pos, pos - 15);
                         }
                     }
                     if (rank && file < 6) {
                         if (!(piece_locs & (1ULL << (pos - 6)))) {
-                            pseudo_legal_moves.push_back(std::pair(pos, pos - 6));
+                            pseudo_legal_moves.emplace_back(pos, pos - 6);
                         }
                     }
                     continue;
@@ -489,7 +489,7 @@ namespace Move {
                         if (orthb_mask & (1ULL << (pos - i - 1))) {
                             break;
                         }
-                        pseudo_legal_moves.push_back(std::pair(pos, pos - i - 1));
+                        pseudo_legal_moves.emplace_back(pos, pos - i - 1);
                         if (ortha_mask & (1ULL << (pos - i - 1))) {
                             break;
                         }
@@ -498,7 +498,7 @@ namespace Move {
                         if (orthb_mask & (1ULL << (pos + i + 1))) {
                             break;
                         }
-                        pseudo_legal_moves.push_back(std::pair(pos, pos + i + 1));
+                        pseudo_legal_moves.emplace_back(pos, pos + i + 1);
                         if (ortha_mask & (1ULL << (pos + i + 1))) {
                             break;
                         }
@@ -507,7 +507,7 @@ namespace Move {
                         if (orthb_mask & (1ULL << (pos - 8 * j - 8))) {
                             break;
                         }
-                        pseudo_legal_moves.push_back(std::pair(pos, pos - 8 * j - 8));
+                        pseudo_legal_moves.emplace_back(pos, pos - 8 * j - 8);
                         if (ortha_mask & (1ULL << (pos - 8 * j - 8))) {
                             break;
                         }
@@ -516,7 +516,7 @@ namespace Move {
                         if (orthb_mask & (1ULL << (pos + 8 * j + 8))) {
                             break;
                         }
-                        pseudo_legal_moves.push_back(std::pair(pos, pos + 8 * j + 8));
+                        pseudo_legal_moves.emplace_back(pos, pos + 8 * j + 8);
                         if (ortha_mask & (1ULL << (pos + 8 * j + 8))) {
                             break;
                         }
@@ -531,7 +531,7 @@ namespace Move {
                         if (diagb_mask & (1ULL << (pos - 9 * i - 9))) {
                             break;
                         }
-                        pseudo_legal_moves.push_back(std::pair(pos, pos - 9 * i - 9));
+                        pseudo_legal_moves.emplace_back(pos, pos - 9 * i - 9);
                         if (diaga_mask & (1ULL << (pos - 9 * i - 9))) {
                             break;
                         }
@@ -540,7 +540,7 @@ namespace Move {
                         if (diagb_mask & (1ULL << (pos + 9 * i + 9))) {
                             break;
                         }
-                        pseudo_legal_moves.push_back(std::pair(pos, pos + 9 * i + 9));
+                        pseudo_legal_moves.emplace_back(pos, pos + 9 * i + 9);
                         if (diaga_mask & (1ULL << (pos + 9 * i + 9))) {
                             break;
                         }
@@ -549,7 +549,7 @@ namespace Move {
                         if (diagb_mask & (1ULL << (pos - 7 * i - 7))) {
                             break;
                         }
-                        pseudo_legal_moves.push_back(std::pair(pos, pos - 7 * i - 7));
+                        pseudo_legal_moves.emplace_back(pos, pos - 7 * i - 7);
                         if (diaga_mask & (1ULL << (pos - 7 * i - 7))) {
                             break;
                         }
@@ -558,7 +558,7 @@ namespace Move {
                         if (diagb_mask & (1ULL << (pos + 7 * i + 7))) {
                             break;
                         }
-                        pseudo_legal_moves.push_back(std::pair(pos, pos + 7 * i + 7));
+                        pseudo_legal_moves.emplace_back(pos, pos + 7 * i + 7);
                         if (diaga_mask & (1ULL << (pos + 7 * i + 7))) {
                             break;
                         }
@@ -572,41 +572,41 @@ namespace Move {
             int kbrank = Helper::rank(bs.pieces.bking_pos);
             if (kbfile) {
                 if (!(piece_locs & (1ULL << (bs.pieces.bking_pos - 1)))) {
-                    pseudo_legal_moves.push_back(std::pair(bs.pieces.bking_pos, bs.pieces.bking_pos - 1));
+                    pseudo_legal_moves.emplace_back(bs.pieces.bking_pos, bs.pieces.bking_pos - 1);
                 }
                 if (kbrank) {
                     if (!(piece_locs & (1ULL << (bs.pieces.bking_pos - 9)))) {
-                        pseudo_legal_moves.push_back(std::pair(bs.pieces.bking_pos, bs.pieces.bking_pos - 9));
+                        pseudo_legal_moves.emplace_back(bs.pieces.bking_pos, bs.pieces.bking_pos - 9);
                     }
                 }
             }
             if (kbrank) {
                 if (!(piece_locs & (1ULL << (bs.pieces.bking_pos - 8)))) {
-                    pseudo_legal_moves.push_back(std::pair(bs.pieces.bking_pos, bs.pieces.bking_pos - 8));
+                    pseudo_legal_moves.emplace_back(bs.pieces.bking_pos, bs.pieces.bking_pos - 8);
                 }
                 if (kbfile < 7) {
                     if (!(piece_locs & (1ULL << (bs.pieces.bking_pos - 7)))) {
-                        pseudo_legal_moves.push_back(std::pair(bs.pieces.bking_pos, bs.pieces.bking_pos - 7));
+                        pseudo_legal_moves.emplace_back(bs.pieces.bking_pos, bs.pieces.bking_pos - 7);
                     }
                 }
             }
             if (kbfile < 7) {
                 if (!(piece_locs & (1ULL << (bs.pieces.bking_pos + 1)))) {
-                    pseudo_legal_moves.push_back(std::pair(bs.pieces.bking_pos, bs.pieces.bking_pos + 1));
+                    pseudo_legal_moves.emplace_back(bs.pieces.bking_pos, bs.pieces.bking_pos + 1);
                 }
                 if (kbrank < 7) {
                     if (!(piece_locs & (1ULL << (bs.pieces.bking_pos + 9)))) {
-                        pseudo_legal_moves.push_back(std::pair(bs.pieces.bking_pos, bs.pieces.bking_pos + 9));
+                        pseudo_legal_moves.emplace_back(bs.pieces.bking_pos, bs.pieces.bking_pos + 9);
                     }
                 }
             }
             if (kbrank < 7) {
                 if (!(piece_locs & (1ULL << (bs.pieces.bking_pos + 8)))) {
-                    pseudo_legal_moves.push_back(std::pair(bs.pieces.bking_pos, bs.pieces.bking_pos + 8));
+                    pseudo_legal_moves.emplace_back(bs.pieces.bking_pos, bs.pieces.bking_pos + 8);
                 }
                 if (kbfile) {
                     if (!(piece_locs & (1ULL << (bs.pieces.bking_pos + 7)))) {
-                        pseudo_legal_moves.push_back(std::pair(bs.pieces.bking_pos, bs.pieces.bking_pos + 7));
+                        pseudo_legal_moves.emplace_back(bs.pieces.bking_pos, bs.pieces.bking_pos + 7);
                     }
                 }
             }
@@ -614,20 +614,20 @@ namespace Move {
             // Castling
             if (!Check::is_check(bs)) {
                 if (bs.casbk && !((piece_locs | enemies) & 6917529027641081856ULL)) {
-                    pseudo_legal_moves.push_back(std::pair(60, 62));
+                    pseudo_legal_moves.emplace_back(60, 62);
                 }
                 if (bs.casbq && !((piece_locs | enemies) & 864691128455135232ULL)) {
-                    pseudo_legal_moves.push_back(std::pair(60, 58));
+                    pseudo_legal_moves.emplace_back(60, 58);
                 }
             }
 
             // En Passant
             if (bs.ep_targ != 64) {
                 if (bs.pieces.black_pawns & (1ULL << (bs.ep_targ + 7)) && bs.ep_targ != 16) {
-                    pseudo_legal_moves.push_back(std::pair(bs.ep_targ + 7, bs.ep_targ));
+                    pseudo_legal_moves.emplace_back(bs.ep_targ + 7, bs.ep_targ);
                 }
                 if (bs.pieces.black_pawns & (1ULL << (bs.ep_targ + 9)) && bs.ep_targ != 23) {
-                    pseudo_legal_moves.push_back(std::pair(bs.ep_targ + 9, bs.ep_targ));
+                    pseudo_legal_moves.emplace_back(bs.ep_targ + 9, bs.ep_targ);
                 }
             }
         }

@@ -115,7 +115,7 @@ namespace Eval {
                                      { -300,  -100,     0,    50,    50,     0,  -100,  -300},
                                      { -500,  -300,  -200,  -150,  -150,  -200,  -300,  -500}};
 
-    int piece_millipawn(Board::Bitboard bo) {
+    int piece_millipawn(const Board::Bitboard &bo) {
         int mp = 0;
         mp += 1000 * __builtin_popcountll(bo.white_pawns);
         mp -= 1000 * __builtin_popcountll(bo.black_pawns);
@@ -129,14 +129,14 @@ namespace Eval {
         mp -= 9500 * __builtin_popcountll(bo.black_queens);
         return mp;
     }
-    int posit_millipawn(Board::Bitboard bo) {
+    int posit_millipawn(const Board::Bitboard &bo) {
         int mp = 0;
-        unsigned long long rel_piece_locs = bo.white_pawns | bo.white_knights | bo.white_bishops | bo.white_rooks | bo.white_queens | bo.black_pawns | bo.black_knights | bo.black_bishops | bo.black_rooks | bo.black_queens;
-        int num = __builtin_popcountll(rel_piece_locs);
-        int result_w = num * Wking_table_a [7 - Helper::rank(bo.wking_pos)][Helper::file(bo.wking_pos)] + (30 - num) * Wking_table_b [7 - Helper::rank(bo.wking_pos)][Helper::file(bo.wking_pos)];
-        int result_b = num * Bking_table_a [7 - Helper::rank(bo.bking_pos)][Helper::file(bo.bking_pos)] + (30 - num) * Bking_table_b [7 - Helper::rank(bo.bking_pos)][Helper::file(bo.bking_pos)];
-        mp += std::lround((double) result_w / 30.0);
-        mp -= std::lround((double) result_b / 30.0);
+        const unsigned long long rel_piece_locs = bo.white_pawns | bo.white_knights | bo.white_bishops | bo.white_rooks | bo.white_queens | bo.black_pawns | bo.black_knights | bo.black_bishops | bo.black_rooks | bo.black_queens;
+        const int num = __builtin_popcountll(rel_piece_locs);
+        const int result_w = num * Wking_table_a [7 - Helper::rank(bo.wking_pos)][Helper::file(bo.wking_pos)] + (30 - num) * Wking_table_b [7 - Helper::rank(bo.wking_pos)][Helper::file(bo.wking_pos)];
+        const int result_b = num * Bking_table_a [7 - Helper::rank(bo.bking_pos)][Helper::file(bo.bking_pos)] + (30 - num) * Bking_table_b [7 - Helper::rank(bo.bking_pos)][Helper::file(bo.bking_pos)];
+        mp += std::lround(static_cast<double>(result_w) / 30.0);
+        mp -= std::lround(static_cast<double>(result_b) / 30.0);
         for (int i = 0; i < 64; ++i) {
             if (~rel_piece_locs & (1ULL << i)) {
                 break;
@@ -165,21 +165,20 @@ namespace Eval {
         return mp;
     }
     int activ_millipawn(Board::BoardState bs) {
-        int mp_turn = Move::generate_moves(bs).size();
+        const int mp_turn = static_cast<int>(Move::generate_moves(bs).size());
         bs.turn = !bs.turn;
-        int mp_oppo = Move::generate_moves(bs).size();
-        int mp = ((bs.turn) ? -75 : 75) * (mp_turn - mp_oppo);
+        const int mp_oppo = static_cast<int>(Move::generate_moves(bs).size());
+        const int mp = ((bs.turn) ? -75 : 75) * (mp_turn - mp_oppo);
         return mp;
     }
-    int total_millipawn(Board::BoardState bs) {
-        std::pair<int, std::string> verdict = Conclusion::is_over(bs);
-        switch (verdict.first) {
+    int total_millipawn(const Board::BoardState &bs) {
+        switch (const auto [first, second] = Conclusion::is_over(bs); first) {
             case 1:
                 return INT_MAX;
             case -1:
                 return INT_MIN;
-            case 0:
-                if (verdict.second == "ONGOING") {
+            default: // case 0
+                if (second == "ONGOING") {
                     return piece_millipawn(bs.pieces) + posit_millipawn(bs.pieces) + activ_millipawn(bs);
                 } else {
                     return 0;

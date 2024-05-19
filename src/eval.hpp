@@ -26,10 +26,10 @@ namespace Eval {
     extern const int Bking_table_a[8][8];
     extern const int Bking_table_b[8][8];
 
-    int piece_millipawn(Board::Bitboard bo);
-    int posit_millipawn(Board::Bitboard bo);
+    int piece_millipawn(const Board::Bitboard &bo);
+    int posit_millipawn(const Board::Bitboard &bo);
     int activ_millipawn(Board::BoardState bs);
-    int total_millipawn(Board::BoardState bs);
+    int total_millipawn(const Board::BoardState &bs);
 } // namespace Eval
 
 #endif // #ifndef EVAL_HPP_

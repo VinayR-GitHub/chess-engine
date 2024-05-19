@@ -1,7 +1,7 @@
 #include "fen.hpp"
 
 namespace FEN {
-    Board::BoardState import_fen(std::string fen1, std::string fen2, std::string fen3, std::string fen4, std::string fen5, std::string fen6) {
+    Board::BoardState import_fen(const std::string& fen1, const std::string& fen2, const std::string &fen3, const std::string &fen4, const std::string &fen5, const std::string &fen6) {
         unsigned long long wp = 0ULL;
         unsigned long long bp = 0ULL;
         unsigned long long wk = 0ULL;
@@ -16,8 +16,8 @@ namespace FEN {
         int bking = 0;
         int i = 0;
         int j = 7;
-        for (char& c : fen1) {
-            int pos = Helper::pos(i, j);
+        for (const char& c : fen1) {
+            const int pos = Helper::pos(i, j);
             switch (c) {
                 case '/':
                     i = 0;
@@ -91,28 +91,28 @@ namespace FEN {
                     bq |= (1ULL << pos);
                     ++i;
                     break;
-                case 'k':
+                default: // case'k'
                     bking = pos;
                     ++i;
                     break;
             }
         }
-        Board::Bitboard bo = Board::Bitboard(wp, bp, wk, bk, wb, bb, wr, br, wq, bq, wking, bking);
+        const Board::Bitboard bo = Board::Bitboard(wp, bp, wk, bk, wb, bb, wr, br, wq, bq, wking, bking);
 
         bool caswk = false;
         bool caswq = false;
         bool casbk = false;
         bool casbq = false;
-        if (fen3.find("K") && bo.wking_pos == 4) {
+        if (fen3.find('K') && bo.wking_pos == 4) {
             caswk = true;
         }
-        if (fen3.find("Q") && bo.wking_pos == 4) {
+        if (fen3.find('Q') && bo.wking_pos == 4) {
             caswq = true;
         }
-        if (fen3.find("k") && bo.bking_pos == 60) {
+        if (fen3.find('k') && bo.bking_pos == 60) {
             casbk = true;
         }
-        if (fen3.find("q") && bo.bking_pos == 60) {
+        if (fen3.find('q') && bo.bking_pos == 60) {
             casbq = true;
         }
 
@@ -121,22 +121,23 @@ namespace FEN {
             ep = Helper::pos(fen4);
         }
 
-        bool t = (fen2 == "w");
-        int half = std::stoi(fen5);
-        int full = std::stoi(fen6);
+        const bool t = (fen2 == "w");
+        const int half = std::stoi(fen5);
+        const int full = std::stoi(fen6);
 
         return Board::BoardState(bo, t, ep, caswk, caswq, casbk, casbq, half, full);
     }
     Board::BoardState import_fen(std::string fen) {
         std::string* fenstr = new std::string[6]{};
         for (int i = 0; i < 5; ++i) {
-            auto iter = fen.find(" ");
-            std::string subfen = fen.substr(0, iter);
+            const auto iter = fen.find(' ');
+            const std::string subfen = fen.substr(0, iter);
             fenstr [i] = subfen;
             fen.erase(0, iter + 1);
         }
         fenstr [5] = fen;
-        Board::BoardState bs = import_fen(fenstr [0], fenstr [1], fenstr [2], fenstr [3], fenstr [4], fenstr [5]);
+        const Board::BoardState bs = import_fen(fenstr [0], fenstr [1], fenstr [2], fenstr [3], fenstr [4], fenstr [5]);
+        delete(fenstr);
 
         return bs;
     }

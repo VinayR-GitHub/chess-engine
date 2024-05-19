@@ -8,7 +8,7 @@ all: fish
 fish: main.cpp $(COMPONENTS)
 	$(CC) $< $(BUILD)/*.o -o $@
 
-$(BUILD)/%.o: %.cpp build
+$(BUILD)/%.o: %.cpp $(BUILD)
 	$(CC) -c $(CFLAGS) $< -o $@
 
 .PHONY: build clean

@@ -3,17 +3,17 @@
 namespace Board {
     Bitboard::Bitboard():
         white_pawns(0x0000000000ff00ULL), black_pawns(0x00ff000000000000ULL), white_knights(0x0000000000000042ULL), black_knights(0x4200000000000000ULL), white_bishops(0x0000000000000024ULL), black_bishops(0x2400000000000000ULL), white_rooks(0x0000000000000081ULL), black_rooks(0x8100000000000000ULL), white_queens(0x0000000000000008ULL), black_queens(0x0800000000000000ULL), wking_pos(4), bking_pos(60) {}
-    Bitboard::Bitboard(unsigned long long wp, unsigned long long bp, unsigned long long wk, unsigned long long bk, unsigned long long wb, unsigned long long bb, unsigned long long wr, unsigned long long br, unsigned long long wq, unsigned long long bq, int kingw, int kingb):
+    Bitboard::Bitboard(const unsigned long long wp, const unsigned long long bp, const unsigned long long wk, const unsigned long long bk, const unsigned long long wb, const unsigned long long bb, const unsigned long long wr, const unsigned long long br, const unsigned long long wq, const unsigned long long bq, const int kingw, const int kingb):
         white_pawns(wp), black_pawns(bp), white_knights(wk), black_knights(bk), white_bishops(wb), black_bishops(bb), white_rooks(wr), black_rooks(br), white_queens(wq), black_queens(bq), wking_pos(kingw), bking_pos(kingb) {}
 
     BoardState::BoardState():
-        pieces(Bitboard()), turn(true), ep_targ(64), caswk(true), caswq(true), casbk(true), casbq(true) {}
-    BoardState::BoardState(Bitboard ps, bool t, int et, bool cwk, bool cwq, bool cbk, bool cbq, int half, int fuULL):
-        pieces(ps), turn(t), ep_targ(et), caswk(cwk), caswq(cwq), casbk(cbk), casbq(cbq), hfmv(half), flmv(fuULL) {}
+        pieces(Bitboard()), turn(true), ep_targ(64), caswk(true), caswq(true), casbk(true), casbq(true), hfmv(0), flmv(1) {}
+    BoardState::BoardState(const Bitboard &ps, const bool t, const int et, const bool cwk, const bool cwq, const bool cbk, const bool cbq, const int half, const int full):
+        pieces(ps), turn(t), ep_targ(et), caswk(cwk), caswq(cwq), casbk(cbk), casbq(cbq), hfmv(half), flmv(full) {}
     
-    void Bitboard::update_board(int orig, int dest, char prom) {
-        unsigned long long pieces = white_pawns | white_knights | white_bishops | white_rooks | white_queens | black_pawns | black_knights | black_bishops | black_rooks | black_queens;
-        bool is_piece = pieces & (1ULL << dest);
+    void Bitboard::update_board(const int orig, const int dest, const char prom) {
+        const unsigned long long pieces = white_pawns | white_knights | white_bishops | white_rooks | white_queens | black_pawns | black_knights | black_bishops | black_rooks | black_queens;
+        const bool is_piece = pieces & (1ULL << dest);
         white_pawns &= ~(1ULL << dest);
         white_knights &= ~(1ULL << dest);
         white_bishops &= ~(1ULL << dest);
@@ -41,7 +41,7 @@ namespace Board {
                     case 'R':
                         white_rooks |= (1ULL << dest);
                         break;
-                    case 'Q':
+                    default: // case 'Q'
                         white_queens |= (1ULL << dest);
                         break;
                 }
@@ -64,7 +64,7 @@ namespace Board {
                     case 'R':
                         black_rooks |= (1ULL << dest);
                         break;
-                    case 'Q':
+                    default: // case 'Q'
                         black_queens |= (1ULL << dest);
                         break;
                 }
@@ -116,9 +116,9 @@ namespace Board {
         }
     }
 
-    void BoardState::update_state(int orig, int dest, char prom) {
-        unsigned long long ps = pieces.white_pawns | pieces.white_knights | pieces.white_bishops | pieces.white_rooks | pieces.white_queens | pieces.black_pawns | pieces.black_knights | pieces.black_bishops | pieces.black_rooks | pieces.black_queens;
-        bool is_piece = ps & (1ULL << dest);
+    void BoardState::update_state(const int orig, const int dest, const char prom) {
+        const unsigned long long ps = pieces.white_pawns | pieces.white_knights | pieces.white_bishops | pieces.white_rooks | pieces.white_queens | pieces.black_pawns | pieces.black_knights | pieces.black_bishops | pieces.black_rooks | pieces.black_queens;
+        const bool is_piece = ps & (1ULL << dest);
         if (is_piece) {
             if (!dest) {
                 caswq = false;
@@ -167,7 +167,7 @@ namespace Board {
                     case 'R':
                         pieces.white_rooks |= (1ULL << dest);
                         break;
-                    case 'Q':
+                    default: // case 'Q'
                         pieces.white_queens |= (1ULL << dest);
                         break;
                 }
@@ -194,7 +194,7 @@ namespace Board {
                     case 'R':
                         pieces.black_rooks |= (1ULL << dest);
                         break;
-                    case 'Q':
+                    default: // case 'Q'
                         pieces.black_queens |= (1ULL << dest);
                         break;
                 }

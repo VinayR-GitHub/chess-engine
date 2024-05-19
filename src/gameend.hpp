@@ -7,7 +7,7 @@
 #include <string>
 
 namespace Conclusion {
-    std::pair<int, std::string> is_over(Board::BoardState bs);
+    std::pair<int, std::string> is_over(const Board::BoardState &bs);
 } // namespace Conclusion
 
 #endif // #ifndef GAMEEND_HPP_
